@@ -28,6 +28,15 @@ def snapshot(indices):
     return rows
 
 
+def no_compute_processes(indices):
+    for index in indices:
+        rows = subprocess.check_output(["nvidia-smi", f"--id={index}",
+                                        "--query-compute-apps=pid", "--format=csv,noheader"], text=True)
+        if rows.strip():
+            return False
+    return True
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--gpus", required=True, help="physical GPU indices, comma separated")
@@ -48,7 +57,7 @@ def main():
     deadline = time.monotonic() + 10
     while True:
         initial = snapshot(indices)
-        if all(r["memory_mib"] <= 128 and r["utilization_pct"] == 0 for r in initial):
+        if all(r["memory_mib"] <= 128 and r["utilization_pct"] == 0 for r in initial) and no_compute_processes(indices):
             break
         if time.monotonic() >= deadline:
             raise RuntimeError("selected GPU is not idle; no process started")
@@ -58,9 +67,14 @@ def main():
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=args.gpus, CUBLAS_WORKSPACE_CONFIG=":4096:8",
                OMP_NUM_THREADS="1", TOKENIZERS_PARALLELISM="false")
     started = time.monotonic()
+    def terminate_handler(signum, frame):
+        raise KeyboardInterrupt("termination requested; cleaning owned process group")
+    signal.signal(signal.SIGTERM, terminate_handler)
+    # Refuse an existing evidence file before starting any workload.
+    log = path.open("x")
     proc = subprocess.Popen(command, env=env, start_new_session=True)
     try:
-        with path.open("x") as log:
+        with log:
             while True:
                 log.write(json.dumps({"offset_s": time.monotonic() - started,
                                       "devices": snapshot(indices)}) + "\n")
@@ -71,13 +85,21 @@ def main():
         if proc.returncode:
             raise SystemExit(proc.returncode)
     finally:
-        if proc.poll() is None:
+        try:
             os.killpg(proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        if proc.poll() is None:
             try:
                 proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
-                proc.wait()
+                pass
+        # Also reap descendants if the group leader exited before cleanup.
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
         for stream in locks:
             stream.close()
 
