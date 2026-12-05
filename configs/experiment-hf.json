@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "description": "Frozen before comparative measurements; exact on-policy, one step per complete batch",
+  "backend": "hf",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "updates": 8,
+  "samples_per_update": 16,
+  "short_tokens": 2,
+  "long_tokens": 8,
+  "long_every": 4,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "behavior_logprob_atol": 1e-05,
+  "lease_seconds": 120,
+  "queue_capacity": 16,
+  "reward_baseline": 0,
+  "evaluation_digits": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "evaluation_tasks": [
+    9,
+    10
+  ],
+  "evaluation_lengths": [
+    2,
+    8
+  ],
+  "evaluation_seed": 900001,
+  "evaluation_samples": 1,
+  "temperature": 1,
+  "dropout": 0,
+  "policy_lag_max": 0,
+  "optimizer_steps_per_batch": 1,
+  "arms": [
+    "sync",
+    "overlap"
+  ],
+  "training_scheduler": "fifo",
+  "dtype": "float16 base + float32 LoRA",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+}

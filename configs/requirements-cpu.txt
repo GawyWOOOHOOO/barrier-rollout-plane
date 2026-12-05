@@ -1,0 +1,3 @@
+# Python 3.10/3.11; CPU bootstrap. GPU lock exported from measured environment.
+torch==2.6.0
+numpy==1.26.4

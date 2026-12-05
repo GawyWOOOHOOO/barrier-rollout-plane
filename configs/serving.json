@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "seed": 701,
+  "class_means": {
+    "short": 2,
+    "long": 8
+  },
+  "predictor_source": "declared class budget; no realized output length",
+  "aging_s": 2.0,
+  "requests": [
+    {
+      "request_id": "request-0000",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 0.0
+    },
+    {
+      "request_id": "request-0001",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.0
+    },
+    {
+      "request_id": "request-0002",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 0.0
+    },
+    {
+      "request_id": "request-0003",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.0
+    },
+    {
+      "request_id": "request-0004",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.0
+    },
+    {
+      "request_id": "request-0005",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.0
+    },
+    {
+      "request_id": "request-0006",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.5
+    },
+    {
+      "request_id": "request-0007",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 0.5
+    },
+    {
+      "request_id": "request-0008",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.5
+    },
+    {
+      "request_id": "request-0009",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 0.5
+    },
+    {
+      "request_id": "request-0010",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.5
+    },
+    {
+      "request_id": "request-0011",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 0.5
+    },
+    {
+      "request_id": "request-0012",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.0
+    },
+    {
+      "request_id": "request-0013",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.0
+    },
+    {
+      "request_id": "request-0014",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 1.0
+    },
+    {
+      "request_id": "request-0015",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 1.0
+    },
+    {
+      "request_id": "request-0016",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.0
+    },
+    {
+      "request_id": "request-0017",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.0
+    },
+    {
+      "request_id": "request-0018",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.5000000000000002
+    },
+    {
+      "request_id": "request-0019",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.5000000000000002
+    },
+    {
+      "request_id": "request-0020",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.5000000000000002
+    },
+    {
+      "request_id": "request-0021",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 1.5000000000000002
+    },
+    {
+      "request_id": "request-0022",
+      "request_class": "long",
+      "output_budget": 8,
+      "arrival_offset_s": 1.5000000000000002
+    },
+    {
+      "request_id": "request-0023",
+      "request_class": "short",
+      "output_budget": 2,
+      "arrival_offset_s": 1.5000000000000002
+    }
+  ]
+}
