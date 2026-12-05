@@ -1,0 +1,20 @@
+{
+  "captured_utc": "2026-12-05T09:39:03.274728+00:00",
+  "selected_devices": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "memory_mib": 2,
+      "utilization_pct": 0,
+      "compute_processes": 0
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "memory_mib": 2,
+      "utilization_pct": 0,
+      "compute_processes": 0
+    }
+  ],
+  "owned_gpu_work_completed": true
+}

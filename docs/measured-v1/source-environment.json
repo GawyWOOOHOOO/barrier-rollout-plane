@@ -1,0 +1,47 @@
+{
+  "measured_date": "2026-12-05",
+  "trainer_model_code_commit": "d4c9bee",
+  "serving_manifest_commit": "1e5cea0",
+  "orchestration_reliability_changes": [
+    "fed4b7f",
+    "52ca87e"
+  ],
+  "orchestration_change_scope": "Idle checks, CUDA teardown settling and process-group cleanup; model/trainer/serving numerical code and frozen request workloads unchanged throughout comparisons.",
+  "sha256": {
+    "rollout_plane/train.py": "565be0958caef6a9f01117e6d888b3aae96463ba16a4faf5cca0502616bdf76a",
+    "rollout_plane/hf_model.py": "3f0620568c2ef901847fb32f160eeae311ab6155160049952ca1069776684121",
+    "rollout_plane/model.py": "fa62f2464181acde3a2f072469662663f60fa6b9b884dd64d40a939339810683",
+    "rollout_plane/store.py": "755eecdff19607b61271a855649d8bcc8e4d2b9f7c10983b4afd832b270e1060",
+    "rollout_plane/scheduling.py": "ccc0857faf5d19b28042bbad90102be5d0ed48cad6e391185739a95279f984a4",
+    "rollout_plane/serve_bench.py": "276aa7b9c444fa68ee8635184d06193fc4620cf671a1934fff7498fe023d82e1",
+    "configs/experiment-hf.json": "9ce80df316861826d66d038aaf63d4af8ad78f5c8d57219199e6b3ba42826467",
+    "configs/serving.json": "64a48bf9ea5193e03ac9f4e7579c87696f1d90953174ab871638448d57145141",
+    "configs/requirements-gpu.txt": "8b10d15a567959c886d778ae9186483316e53709c640fcf5a2bdf0cf6283bdf6"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "torch": "2.6.0+cu124",
+    "cuda_runtime": "12.4",
+    "transformers": "4.51.3",
+    "peft": "0.15.2",
+    "driver": "545.23.08",
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_mib": 11264
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_mib": 11264
+      }
+    ],
+    "threads_per_process": 1,
+    "attention": "Transformers eager",
+    "kv_cache": false,
+    "base_dtype": "float16",
+    "trainable_lora_dtype": "float32"
+  },
+  "privacy": "Source/runtime export omits user paths, machine names, GPU UUIDs and process identifiers."
+}

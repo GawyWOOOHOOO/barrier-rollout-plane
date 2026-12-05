@@ -1,5 +1,12 @@
 # Barrier Rollout Plane
 
+A three-seed run on two RTX 2080 Ti GPUs measured **19.9% higher accepted
+training-token throughput** with within-batch overlap: **2.277 → 2.730 tokens/s**.
+Every paired run produced identical rollout token/probability evidence, final
+weights and evaluation. A real pretrained-worker SIGKILL recovered without
+duplicate acceptance. [Findings, tradeoffs and limits](docs/findings.md) and
+[raw compact evidence](docs/measured-v1/results.json) make these claims auditable.
+
 A small, auditable rollout data plane connects durable inference jobs to real
 LoRA updates. It asks how much training can overlap a mixed short/long rollout
 batch while preserving a strict policy-version contract, and whether observable
@@ -97,7 +104,7 @@ This covers process death on a retained local disk, not host/disk loss.
 
 Measurement and limitations: `learner_sample_wait_s` measures host waiting for
 samples, including worker startup in the synchronous arm; it is not a CUDA idle
-counter. Guard telemetry separately samples device utilization every 500 ms.
+counter. Guard telemetry separately samples device utilization with a nominal 500 ms sleep plus query overhead.
 Per-update compute windows exclude checkpoint writes; total training wall time
 includes startup, hashing and checkpointing. Serving traces expose actual enqueue,
 dispatch, first-token and completion times; unavailable prefill timings stay null.
@@ -106,6 +113,9 @@ does not implement vLLM/SGLang continuous batching or claim optimized inference
 throughput. There is no measured backend incompatibility claim: those engines
 have not been integrated into this experiment.
 
-Results and a resume bullet will be added only after the comparative matrix is
-complete and reviewed. Original code is MIT; external dependencies and model
+The serving comparison is a tradeoff: short-request mean TTFT fell from 2.75 s
+to 0.82 s, while long-request mean TTFT rose from 2.43 s to 3.39 s. Overall p95
+and throughput did not improve. These are exact-budget constrained tasks.
+
+Original code is MIT; external dependencies and model
 attribution are in [THIRD_PARTY.md](THIRD_PARTY.md).

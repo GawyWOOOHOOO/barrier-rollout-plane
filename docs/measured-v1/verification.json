@@ -1,0 +1,33 @@
+{
+  "cpu": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "python": "3.11.1",
+    "torch": "2.6.0",
+    "tests": 41,
+    "passed": 40,
+    "skipped": 1,
+    "skip_reason": "CUDA unavailable on CPU host"
+  },
+  "gpu": {
+    "command": "python -m unittest discover -s tests -p test_model.py -v",
+    "python": "3.10.12",
+    "torch": "2.6.0+cu124",
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "tests": 9,
+    "passed": 9,
+    "skipped": 0
+  },
+  "bootstrap": {
+    "command": "bash scripts/bootstrap.sh",
+    "fresh_isolated_environment": true,
+    "passed": true
+  },
+  "faults": {
+    "cpu": "fault-cpu.json",
+    "gpu": "fault-hf.json",
+    "owned_worker_signal": "SIGKILL",
+    "retained_attempt": 1,
+    "unique_accepted_samples": 16,
+    "recovered_matches_uninterrupted_final_policy_and_evaluation": true
+  }
+}

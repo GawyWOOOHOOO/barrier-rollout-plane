@@ -98,7 +98,7 @@ def telemetry(path, hashes, label):
                         "sampled_zero_utilization_fraction": sum(d["utilization_pct"] == 0 for d in values) / len(values),
                         "mean_sampled_utilization_pct": sum(d["utilization_pct"] for d in values) / len(values),
                         "peak_sampled_memory_mib": max(d["memory_mib"] for d in values)})
-    return {"scope": "whole process including load/evaluation; 500 ms polling; not a learner idle counter",
+    return {"scope": "whole process including load/evaluation; nominal 500 ms sleep plus query overhead; actual offsets retained; not a learner idle counter",
             "elapsed_s": rows[-1]["offset_s"] - rows[0]["offset_s"], "devices": devices}
 
 
@@ -302,7 +302,7 @@ def markdown(data):
     for row in serving["runs"]:
         m = row["metrics"]
         lines.append(f"| {row['repeat']} | {row['policy']} | {m['accepted_tokens_per_s']:.3f} | {m['ttft_p95_s']:.4f} | {m['latency_p95_s']:.4f} | {m['failures']} |")
-    lines.extend(["", "Individual traces, cohorts, every update and per-run runtime are retained in results.json. Training token/probability evidence is in training-samples.json.gz. All source evidence files are SHA-256 identified without exporting source host paths.", "", "Telemetry polls devices every 500 ms across loading, evaluation and training. Sampled zero-utilization fraction is a coarse device observation, not continuous utilization or learner idle time; short gaps can be missed. The advisory GPU lock does not reserve hardware against unrelated lab users.", "", "The backend uses eager Transformers with full-prefix recomputation and a process per training update. It does not establish optimized vLLM/SGLang throughput, continuous batching, multi-node scale, or general reasoning improvements. The SQLite lease tests cover retained local disk and process death, not host/disk loss.", ""])
+    lines.extend(["", "Individual traces, cohorts, every update and per-run runtime are retained in results.json. Training token/probability evidence is in training-samples.json.gz. All source evidence files are SHA-256 identified without exporting source host paths.", "", "Telemetry uses a nominal 500 ms sleep plus query overhead across loading, evaluation and training; raw offsets retain the actual cadence. Sampled zero-utilization fraction is a coarse device observation, not continuous utilization or learner idle time; short gaps can be missed. The advisory GPU lock does not reserve hardware against unrelated lab users.", "", "The backend uses eager Transformers with full-prefix recomputation and a process per training update. It does not establish optimized vLLM/SGLang throughput, continuous batching, multi-node scale, or general reasoning improvements. The SQLite lease tests cover retained local disk and process death, not host/disk loss.", ""])
     return "\n".join(lines)
 
 

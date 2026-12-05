@@ -1,0 +1,221 @@
+{
+  "backend": "hf",
+  "device": "cuda:0",
+  "model_policy_sha256": "969a9ffde42a61957dbaa25140a0ca0918c5180f7408d52aab1012fa534d9b8f",
+  "tokens_scored": 8,
+  "forward_contract": "one full-prefix model forward per scored token; no KV cache",
+  "operators": [
+    {
+      "operator": "cudaLaunchKernel",
+      "calls": 44295,
+      "self_cpu_us": 359484.5509999808,
+      "self_device_us": 0.0,
+      "total_cpu_us": 366619.7559999808
+    },
+    {
+      "operator": "aten::mm",
+      "calls": 6216,
+      "self_cpu_us": 735607.7569999914,
+      "self_device_us": 59527.68100000524,
+      "total_cpu_us": 798336.2119999921
+    },
+    {
+      "operator": "aten::empty_strided",
+      "calls": 4841,
+      "self_cpu_us": 48163.18300000475,
+      "self_device_us": 0.0,
+      "total_cpu_us": 106833.480000006
+    },
+    {
+      "operator": "aten::empty",
+      "calls": 4424,
+      "self_cpu_us": 41705.07200000898,
+      "self_device_us": 0.0,
+      "total_cpu_us": 91677.28600000941
+    },
+    {
+      "operator": "aten::transpose",
+      "calls": 11480,
+      "self_cpu_us": 39428.333000031394,
+      "self_device_us": 0,
+      "total_cpu_us": 54102.04600002107
+    },
+    {
+      "operator": "cudaMalloc",
+      "calls": 83,
+      "self_cpu_us": 39122.69499999995,
+      "self_device_us": 0,
+      "total_cpu_us": 39122.69499999995
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ViewBackward0",
+      "calls": 4040,
+      "self_cpu_us": 37779.617999991635,
+      "self_device_us": 0.0,
+      "total_cpu_us": 124401.47999999393
+    },
+    {
+      "operator": "aten::_to_copy",
+      "calls": 4840,
+      "self_cpu_us": 36966.50199998764,
+      "self_device_us": 0.0,
+      "total_cpu_us": 205288.4349999929
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: MulBackward0",
+      "calls": 2865,
+      "self_cpu_us": 35705.427000012016,
+      "self_device_us": 0.0,
+      "total_cpu_us": 135273.09900000494
+    },
+    {
+      "operator": "aten::view",
+      "calls": 11048,
+      "self_cpu_us": 33490.943999993106,
+      "self_device_us": 0,
+      "total_cpu_us": 33490.943999993106
+    },
+    {
+      "operator": "cuLaunchKernel",
+      "calls": 4589,
+      "self_cpu_us": 32642.792999994148,
+      "self_device_us": 0,
+      "total_cpu_us": 32642.792999994148
+    },
+    {
+      "operator": "aten::reshape",
+      "calls": 12464,
+      "self_cpu_us": 32494.03300000254,
+      "self_device_us": 0.0,
+      "total_cpu_us": 122843.48300000165
+    },
+    {
+      "operator": "aten::slice",
+      "calls": 7704,
+      "self_cpu_us": 30594.94800000468,
+      "self_device_us": 0,
+      "total_cpu_us": 37751.52600000453
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: MmBackward0",
+      "calls": 2624,
+      "self_cpu_us": 30270.71800000104,
+      "self_device_us": 0.0,
+      "total_cpu_us": 534817.4480000027
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: UnsafeViewBackward0",
+      "calls": 3576,
+      "self_cpu_us": 27321.639000001363,
+      "self_device_us": 0,
+      "total_cpu_us": 58082.84100000281
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: SliceBackward0",
+      "calls": 2856,
+      "self_cpu_us": 27091.01600000309,
+      "self_device_us": 0.0,
+      "total_cpu_us": 223681.58300000383
+    },
+    {
+      "operator": "MmBackward0",
+      "calls": 2624,
+      "self_cpu_us": 26123.274000010686,
+      "self_device_us": 0.0,
+      "total_cpu_us": 504546.7300000016
+    },
+    {
+      "operator": "aten::t",
+      "calls": 8136,
+      "self_cpu_us": 25570.44199997876,
+      "self_device_us": 0,
+      "total_cpu_us": 58347.020999996654
+    },
+    {
+      "operator": "aten::as_strided",
+      "calls": 22690,
+      "self_cpu_us": 25097.180999985696,
+      "self_device_us": 0,
+      "total_cpu_us": 25097.180999985696
+    },
+    {
+      "operator": "aten::matmul",
+      "calls": 3136,
+      "self_cpu_us": 24394.745999990286,
+      "self_device_us": 0.0,
+      "total_cpu_us": 477590.85199999844
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: ToCopyBackward0",
+      "calls": 2152,
+      "self_cpu_us": 23053.66499999666,
+      "self_device_us": 0.0,
+      "total_cpu_us": 140956.28000000166
+    },
+    {
+      "operator": "cudaMemcpyAsync",
+      "calls": 2432,
+      "self_cpu_us": 22605.847999991183,
+      "self_device_us": 0,
+      "total_cpu_us": 22605.847999991183
+    },
+    {
+      "operator": "aten::copy_",
+      "calls": 9632,
+      "self_cpu_us": 65918.84500001058,
+      "self_device_us": 22577.456999987,
+      "total_cpu_us": 129986.03800000613
+    },
+    {
+      "operator": "aten::slice_backward",
+      "calls": 2856,
+      "self_cpu_us": 22414.050000002608,
+      "self_device_us": 0.0,
+      "total_cpu_us": 180997.03099999856
+    },
+    {
+      "operator": "aten::mul",
+      "calls": 8666,
+      "self_cpu_us": 111146.11200001923,
+      "self_device_us": 19274.967000006927,
+      "total_cpu_us": 188217.8210000118
+    },
+    {
+      "operator": "autograd::engine::evaluate_function: AddBackward0",
+      "calls": 2152,
+      "self_cpu_us": 18772.578000000678,
+      "self_device_us": 0.0,
+      "total_cpu_us": 38676.55800000578
+    },
+    {
+      "operator": "aten::fill_",
+      "calls": 12194,
+      "self_cpu_us": 61099.49800001336,
+      "self_device_us": 16707.895999997185,
+      "total_cpu_us": 134544.54700000014
+    },
+    {
+      "operator": "MulBackward0",
+      "calls": 2865,
+      "self_cpu_us": 14087.740999990725,
+      "self_device_us": 0.0,
+      "total_cpu_us": 82101.03999998758
+    },
+    {
+      "operator": "volta_sgemm_128x128_nn",
+      "calls": 180,
+      "self_cpu_us": 0,
+      "self_device_us": 14070.97200000193,
+      "total_cpu_us": 0
+    },
+    {
+      "operator": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::Half>, std::array<char*, 1ul> >(int, at::native::FillFunctor<c10::Half>, std::array<char*, 1ul>)",
+      "calls": 9864,
+      "self_cpu_us": 0,
+      "self_device_us": 13637.43400000086,
+      "total_cpu_us": 0
+    }
+  ],
+  "peak_allocated_mib": 483.87060546875,
+  "timing_scope": "one warmed eight-token trajectory score and backward; profiler overhead included"
+}
