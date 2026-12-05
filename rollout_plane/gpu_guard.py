@@ -43,9 +43,16 @@ def main():
         stream = open(f"/tmp/rollout-plane-{os.getuid()}-gpu-{index}.lock", "a")
         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         locks.append(stream)
-    initial = snapshot(indices)
-    if any(r["memory_mib"] > 128 or r["utilization_pct"] > 0 for r in initial):
-        raise RuntimeError("selected GPU is not idle; no process started")
+    # NVML utilization can retain the preceding process's sampling window after
+    # its CUDA context exits. Require observed idleness; allow bounded settling.
+    deadline = time.monotonic() + 10
+    while True:
+        initial = snapshot(indices)
+        if all(r["memory_mib"] <= 128 and r["utilization_pct"] == 0 for r in initial):
+            break
+        if time.monotonic() >= deadline:
+            raise RuntimeError("selected GPU is not idle; no process started")
+        time.sleep(0.5)
     path = Path(args.telemetry)
     path.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=args.gpus, CUBLAS_WORKSPACE_CONFIG=":4096:8",
