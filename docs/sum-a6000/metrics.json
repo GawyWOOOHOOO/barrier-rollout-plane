@@ -1,0 +1,117 @@
+{
+  "clean": {
+    "17": {
+      "tokens_per_arm": 161,
+      "training_s": [
+        66.80032387701795,
+        60.49620609998237
+      ],
+      "full_s": [
+        99.0523053559591,
+        92.7539773650351
+      ],
+      "learner_sample_wait_s": [
+        19.548165499116294,
+        12.907600252947304
+      ],
+      "training_tps": [
+        2.41016795511961,
+        2.661323913997425
+      ],
+      "training_gain_pct": 10.420682855081399,
+      "full_gain_pct": 6.790358936454899,
+      "lengths": [
+        8,
+        16,
+        32,
+        25,
+        8,
+        16,
+        32,
+        24
+      ]
+    },
+    "29": {
+      "tokens_per_arm": 208,
+      "training_s": [
+        83.85840053099673,
+        72.32380529498914
+      ],
+      "full_s": [
+        115.70926785597112,
+        104.155163663032
+      ],
+      "learner_sample_wait_s": [
+        23.966562024026643,
+        12.99115369800711
+      ],
+      "training_tps": [
+        2.48037165844961,
+        2.8759548692387593
+      ],
+      "training_gain_pct": 15.948545833506845,
+      "full_gain_pct": 11.093165030511143,
+      "lengths": [
+        8,
+        16,
+        32,
+        48,
+        8,
+        16,
+        32,
+        48
+      ]
+    },
+    "43": {
+      "tokens_per_arm": 198,
+      "training_s": [
+        80.98555818700697,
+        69.91866808600025
+      ],
+      "full_s": [
+        113.21585079299984,
+        102.07353632402373
+      ],
+      "learner_sample_wait_s": [
+        23.90039059286937,
+        13.058245348976925
+      ],
+      "training_tps": [
+        2.444880351911514,
+        2.8318617247751225
+      ],
+      "training_gain_pct": 15.828233580471519,
+      "full_gain_pct": 10.91596790925886,
+      "lengths": [
+        8,
+        16,
+        22,
+        48,
+        8,
+        16,
+        32,
+        48
+      ]
+    }
+  },
+  "worker_death": {
+    "fault": {
+      "boundary": "durable_complete_before_ack",
+      "ordinal": 1,
+      "sample_id": "898ae7606fd439ded2b9691f96dfbc2721f4d7f56ff9e86fcdf3c6d2718d6b80",
+      "segment_id": "51bd9d69272d4392a3c0f75c88c0b948",
+      "update": 0
+    },
+    "exitcode": -9,
+    "restarts": 1,
+    "attempt": 1,
+    "pair_checks": {
+      "exact_semantic_trajectories": true,
+      "exact_parameters": true,
+      "exact_optimizer": true,
+      "exact_evaluation": true,
+      "version_lag": 0,
+      "duplicate_acceptances": 0
+    }
+  }
+}

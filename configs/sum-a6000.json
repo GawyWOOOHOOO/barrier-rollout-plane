@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "description": "Frozen two-term arithmetic sum replay on two A6000s",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "updates": 2,
+  "samples_per_update": 4,
+  "token_caps": [
+    8,
+    16,
+    32,
+    48
+  ],
+  "queue_capacity": 4,
+  "lease_seconds": 300,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "behavior_logprob_atol": 1e-05,
+  "worker_count": 2,
+  "max_worker_restarts": 2,
+  "timeout_seconds": 600,
+  "taskset": {
+    "train": [
+      {
+        "task_id": "449603342074c7b632cf",
+        "family": "sum",
+        "operands": [
+          2,
+          3,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 3 =",
+        "answer": 5
+      },
+      {
+        "task_id": "1bf4811f89bc3c3efa16",
+        "family": "sum",
+        "operands": [
+          4,
+          3,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 3 =",
+        "answer": 7
+      },
+      {
+        "task_id": "8091496e23a5d2ac35d6",
+        "family": "sum",
+        "operands": [
+          1,
+          5,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 5 =",
+        "answer": 6
+      },
+      {
+        "task_id": "0f5ae8f29817bc8920d7",
+        "family": "sum",
+        "operands": [
+          3,
+          6,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n3 + 6 =",
+        "answer": 9
+      },
+      {
+        "task_id": "f5a037e22f44b377ec4b",
+        "family": "sum",
+        "operands": [
+          4,
+          1,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 1 =",
+        "answer": 5
+      },
+      {
+        "task_id": "c741f362b04137542434",
+        "family": "sum",
+        "operands": [
+          2,
+          6,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 6 =",
+        "answer": 8
+      },
+      {
+        "task_id": "02c9811f374a7206d6e6",
+        "family": "sum",
+        "operands": [
+          5,
+          3,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n5 + 3 =",
+        "answer": 8
+      },
+      {
+        "task_id": "978f77b663bf09adfa1b",
+        "family": "sum",
+        "operands": [
+          2,
+          2,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 2 =",
+        "answer": 4
+      }
+    ],
+    "evaluation": [
+      {
+        "task_id": "1f738f9cb69771295902",
+        "family": "sum",
+        "operands": [
+          1,
+          3,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 3 =",
+        "answer": 4
+      },
+      {
+        "task_id": "91f04c94322ecf6331ab",
+        "family": "sum",
+        "operands": [
+          2,
+          5,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 5 =",
+        "answer": 7
+      },
+      {
+        "task_id": "9a939729231c41a93b8a",
+        "family": "sum",
+        "operands": [
+          4,
+          4,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 4 =",
+        "answer": 8
+      },
+      {
+        "task_id": "d52f8c04b7165e37e7d9",
+        "family": "sum",
+        "operands": [
+          4,
+          5,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 5 =",
+        "answer": 9
+      },
+      {
+        "task_id": "0f2dd2b9a616f690197a",
+        "family": "sum",
+        "operands": [
+          4,
+          6,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 6 =",
+        "answer": 10
+      },
+      {
+        "task_id": "c9d2597f086985f96023",
+        "family": "sum",
+        "operands": [
+          5,
+          6,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n5 + 6 =",
+        "answer": 11
+      }
+    ]
+  },
+  "evaluation_seed": 900001,
+  "evaluation_max_new_tokens": 24,
+  "stragglers": [
+    {
+      "update": 0,
+      "ordinal": 0,
+      "delay_s": 0.03
+    },
+    {
+      "update": 0,
+      "ordinal": 3,
+      "delay_s": 0.09
+    },
+    {
+      "update": 1,
+      "ordinal": 1,
+      "delay_s": 0.05
+    }
+  ],
+  "scenarios": {
+    "clean": {},
+    "worker-death": {
+      "worker_after_stage": {
+        "update": 0,
+        "ordinal": 1
+      }
+    },
+    "learner-restart": {
+      "learner_after_accept": {
+        "update": 0,
+        "ordinal": 2
+      }
+    }
+  },
+  "policy_contract": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "vocabulary": "full tokenizer vocabulary, no digit mask",
+    "temperature": 1.0,
+    "eos": "included once in sampled token IDs/logprobs, omitted only in decoded evaluator text",
+    "stopping": "EOS or per-job max_new_tokens, no reward-dependent selection",
+    "attention": "eager",
+    "cache": false,
+    "dropout": 0.0,
+    "lora_rank": 4,
+    "lora_alpha": 4,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "dtype": "FP16 CUDA base + FP32 LoRA; FP32 CPU",
+    "objective": "-reward*sum(token_logprob)/samples_per_update",
+    "baseline": 0.0,
+    "version_lag_max": 0,
+    "optimizer_steps_per_batch": 1
+  },
+  "measurement": {
+    "arms": [
+      "sync",
+      "overlap"
+    ],
+    "arm_order_by_seed": {
+      "17": [
+        "sync",
+        "overlap"
+      ],
+      "29": [
+        "overlap",
+        "sync"
+      ],
+      "43": [
+        "sync",
+        "overlap"
+      ]
+    },
+    "canonical_gradient_order": "update then manifest ordinal, never completion arrival",
+    "primary_scenario": "clean",
+    "clock": "monotonic duration, full window includes worker spawn/load/restarts/backward/step/checkpoint; model initialization and evaluations also separately reported",
+    "max_accepted_training_tokens_per_arm_seed": 208,
+    "total_max_training_tokens_primary": 1248,
+    "evaluation_tasks": 6,
+    "evaluation_calls_per_task": 1,
+    "fault_comparisons": "separate from clean performance; compare logical job token/evidence/reward hashes and final checkpoint across interrupted/resumed vs uninterrupted same scenario"
+  }
+}

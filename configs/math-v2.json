@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "description": "Frozen CPU-first word-math follow-on; no GPU comparison measured yet",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "updates": 2,
+  "samples_per_update": 4,
+  "token_caps": [
+    8,
+    16,
+    32,
+    48
+  ],
+  "queue_capacity": 4,
+  "lease_seconds": 300,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "behavior_logprob_atol": 1e-05,
+  "worker_count": 2,
+  "max_worker_restarts": 2,
+  "timeout_seconds": 600,
+  "taskset": {
+    "train": [
+      {
+        "task_id": "37c78825f22eadea95b6",
+        "family": "inventory",
+        "operands": [
+          2,
+          3,
+          1
+        ],
+        "split": "train",
+        "prompt": "Mina has 2 marbles. She receives 3 bags with 1 marbles in each bag, then gives away 2 marbles. How many remain?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 3
+      },
+      {
+        "task_id": "5dc33e2cff9707611dbc",
+        "family": "perimeter",
+        "operands": [
+          3,
+          4,
+          2
+        ],
+        "split": "train",
+        "prompt": "A rectangle is 3 meters long and 4 meters wide. A rope follows its perimeter 2 times. How many meters of rope are needed?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 28
+      },
+      {
+        "task_id": "ade643fdaaa17e6f4362",
+        "family": "tickets",
+        "operands": [
+          4,
+          5,
+          3
+        ],
+        "split": "train",
+        "prompt": "Each ticket costs 4 dollars. Arun buys 5 tickets and pays 23 dollars. How many dollars of change should he receive?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 3
+      },
+      {
+        "task_id": "7b1c544cf4683b7e1311",
+        "family": "inventory",
+        "operands": [
+          5,
+          6,
+          4
+        ],
+        "split": "train",
+        "prompt": "Mina has 5 marbles. She receives 6 bags with 4 marbles in each bag, then gives away 5 marbles. How many remain?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 24
+      },
+      {
+        "task_id": "161e607c87bd11eaaea5",
+        "family": "perimeter",
+        "operands": [
+          6,
+          3,
+          5
+        ],
+        "split": "train",
+        "prompt": "A rectangle is 6 meters long and 3 meters wide. A rope follows its perimeter 5 times. How many meters of rope are needed?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 90
+      },
+      {
+        "task_id": "00d66c2db9812689f7d2",
+        "family": "tickets",
+        "operands": [
+          2,
+          4,
+          6
+        ],
+        "split": "train",
+        "prompt": "Each ticket costs 2 dollars. Arun buys 4 tickets and pays 14 dollars. How many dollars of change should he receive?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 6
+      },
+      {
+        "task_id": "4e7f5233077b40c89da9",
+        "family": "inventory",
+        "operands": [
+          3,
+          5,
+          1
+        ],
+        "split": "train",
+        "prompt": "Mina has 3 marbles. She receives 5 bags with 1 marbles in each bag, then gives away 2 marbles. How many remain?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 6
+      },
+      {
+        "task_id": "ecc6cda7e5b4cfeef5f8",
+        "family": "perimeter",
+        "operands": [
+          4,
+          6,
+          2
+        ],
+        "split": "train",
+        "prompt": "A rectangle is 4 meters long and 6 meters wide. A rope follows its perimeter 2 times. How many meters of rope are needed?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 40
+      }
+    ],
+    "evaluation": [
+      {
+        "task_id": "e78c903ebadcd212220c",
+        "family": "inventory",
+        "operands": [
+          11,
+          12,
+          10
+        ],
+        "split": "evaluation",
+        "prompt": "Mina has 11 marbles. She receives 12 bags with 10 marbles in each bag, then gives away 11 marbles. How many remain?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 120
+      },
+      {
+        "task_id": "70e21af2ed4d40b42928",
+        "family": "perimeter",
+        "operands": [
+          12,
+          13,
+          11
+        ],
+        "split": "evaluation",
+        "prompt": "A rectangle is 12 meters long and 13 meters wide. A rope follows its perimeter 11 times. How many meters of rope are needed?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 550
+      },
+      {
+        "task_id": "6df9c792a2c29d8fa03a",
+        "family": "tickets",
+        "operands": [
+          13,
+          14,
+          12
+        ],
+        "split": "evaluation",
+        "prompt": "Each ticket costs 13 dollars. Arun buys 14 tickets and pays 194 dollars. How many dollars of change should he receive?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 12
+      },
+      {
+        "task_id": "6b17098b800a7d179c5a",
+        "family": "inventory",
+        "operands": [
+          14,
+          12,
+          13
+        ],
+        "split": "evaluation",
+        "prompt": "Mina has 14 marbles. She receives 12 bags with 13 marbles in each bag, then gives away 14 marbles. How many remain?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 156
+      },
+      {
+        "task_id": "38665dd43dbb75929bcb",
+        "family": "perimeter",
+        "operands": [
+          15,
+          13,
+          14
+        ],
+        "split": "evaluation",
+        "prompt": "A rectangle is 15 meters long and 13 meters wide. A rope follows its perimeter 14 times. How many meters of rope are needed?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 784
+      },
+      {
+        "task_id": "065925f42fcca213267f",
+        "family": "tickets",
+        "operands": [
+          16,
+          14,
+          15
+        ],
+        "split": "evaluation",
+        "prompt": "Each ticket costs 16 dollars. Arun buys 14 tickets and pays 239 dollars. How many dollars of change should he receive?\nPut your result on the final line as: Final answer: INTEGER",
+        "answer": 15
+      }
+    ]
+  },
+  "evaluation_seed": 900001,
+  "evaluation_max_new_tokens": 24,
+  "stragglers": [
+    {
+      "update": 0,
+      "ordinal": 0,
+      "delay_s": 0.03
+    },
+    {
+      "update": 0,
+      "ordinal": 3,
+      "delay_s": 0.09
+    },
+    {
+      "update": 1,
+      "ordinal": 1,
+      "delay_s": 0.05
+    }
+  ],
+  "scenarios": {
+    "clean": {},
+    "worker-death": {
+      "worker_after_stage": {
+        "update": 0,
+        "ordinal": 1
+      }
+    },
+    "learner-restart": {
+      "learner_after_accept": {
+        "update": 0,
+        "ordinal": 2
+      }
+    }
+  },
+  "policy_contract": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "vocabulary": "full tokenizer vocabulary, no digit mask",
+    "temperature": 1.0,
+    "eos": "included once in sampled token IDs/logprobs, omitted only in decoded evaluator text",
+    "stopping": "EOS or per-job max_new_tokens, no reward-dependent selection",
+    "attention": "eager",
+    "cache": false,
+    "dropout": 0.0,
+    "lora_rank": 4,
+    "lora_alpha": 4,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "dtype": "FP16 CUDA base + FP32 LoRA; FP32 CPU",
+    "objective": "-reward*sum(token_logprob)/samples_per_update",
+    "baseline": 0.0,
+    "version_lag_max": 0,
+    "optimizer_steps_per_batch": 1
+  },
+  "measurement": {
+    "arms": [
+      "sync",
+      "overlap"
+    ],
+    "arm_order_by_seed": {
+      "17": [
+        "sync",
+        "overlap"
+      ],
+      "29": [
+        "overlap",
+        "sync"
+      ],
+      "43": [
+        "sync",
+        "overlap"
+      ]
+    },
+    "canonical_gradient_order": "update then manifest ordinal, never completion arrival",
+    "primary_scenario": "clean",
+    "clock": "monotonic duration, full window includes worker spawn/load/restarts/backward/step/checkpoint; model initialization and evaluations also separately reported",
+    "max_accepted_training_tokens_per_arm_seed": 208,
+    "total_max_training_tokens_primary": 1248,
+    "evaluation_tasks": 6,
+    "evaluation_calls_per_task": 1,
+    "fault_comparisons": "separate from clean performance; compare logical job token/evidence/reward hashes and final checkpoint across interrupted/resumed vs uninterrupted same scenario"
+  }
+}

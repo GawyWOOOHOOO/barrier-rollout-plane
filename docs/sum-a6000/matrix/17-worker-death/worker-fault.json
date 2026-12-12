@@ -1,0 +1,7 @@
+{
+  "boundary": "durable_complete_before_ack",
+  "ordinal": 1,
+  "sample_id": "898ae7606fd439ded2b9691f96dfbc2721f4d7f56ff9e86fcdf3c6d2718d6b80",
+  "segment_id": "51bd9d69272d4392a3c0f75c88c0b948",
+  "update": 0
+}

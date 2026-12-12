@@ -1,0 +1,426 @@
+{
+  "schema": 2,
+  "description": "Frozen natural EOS-length sum replay on two A6000s",
+  "seeds": [
+    53,
+    67,
+    79
+  ],
+  "updates": 5,
+  "samples_per_update": 4,
+  "token_caps": [
+    40,
+    40,
+    40,
+    40
+  ],
+  "queue_capacity": 4,
+  "lease_seconds": 300,
+  "learning_rate": 0.001,
+  "gradient_clip": 1.0,
+  "behavior_logprob_atol": 1e-05,
+  "worker_count": 2,
+  "max_worker_restarts": 2,
+  "timeout_seconds": 600,
+  "taskset": {
+    "train": [
+      {
+        "task_id": "5bd2ff43051080e9c6ec",
+        "family": "sum",
+        "operands": [
+          4,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 8 =",
+        "answer": 12
+      },
+      {
+        "task_id": "64237161b5c5f06f1791",
+        "family": "sum",
+        "operands": [
+          1,
+          7,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 7 =",
+        "answer": 8
+      },
+      {
+        "task_id": "e3d37b15ee49b4c4de57",
+        "family": "sum",
+        "operands": [
+          6,
+          7,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n6 + 7 =",
+        "answer": 13
+      },
+      {
+        "task_id": "b31f146fa4b7c4374da2",
+        "family": "sum",
+        "operands": [
+          5,
+          7,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n5 + 7 =",
+        "answer": 12
+      },
+      {
+        "task_id": "6ee923d9f4556549b24b",
+        "family": "sum",
+        "operands": [
+          3,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n3 + 8 =",
+        "answer": 11
+      },
+      {
+        "task_id": "1deb2abe4f69d43f0d53",
+        "family": "sum",
+        "operands": [
+          5,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n5 + 8 =",
+        "answer": 13
+      },
+      {
+        "task_id": "d6a77e49e63363b0bd90",
+        "family": "sum",
+        "operands": [
+          1,
+          1,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 1 =",
+        "answer": 2
+      },
+      {
+        "task_id": "189d35e10d16b93e9a45",
+        "family": "sum",
+        "operands": [
+          1,
+          9,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 9 =",
+        "answer": 10
+      },
+      {
+        "task_id": "488fe05325f05ca0ccd2",
+        "family": "sum",
+        "operands": [
+          6,
+          9,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n6 + 9 =",
+        "answer": 15
+      },
+      {
+        "task_id": "9700fe736c017e92b0e5",
+        "family": "sum",
+        "operands": [
+          7,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n7 + 8 =",
+        "answer": 15
+      },
+      {
+        "task_id": "a6f3879ca51c7e962b04",
+        "family": "sum",
+        "operands": [
+          8,
+          9,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n8 + 9 =",
+        "answer": 17
+      },
+      {
+        "task_id": "6ba30d886e59c514978b",
+        "family": "sum",
+        "operands": [
+          8,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n8 + 8 =",
+        "answer": 16
+      },
+      {
+        "task_id": "8aeb2c31f345ed3b94c3",
+        "family": "sum",
+        "operands": [
+          5,
+          5,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n5 + 5 =",
+        "answer": 10
+      },
+      {
+        "task_id": "a48b962c00768b77c8e5",
+        "family": "sum",
+        "operands": [
+          5,
+          9,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n5 + 9 =",
+        "answer": 14
+      },
+      {
+        "task_id": "7833c733c70f6d7447f9",
+        "family": "sum",
+        "operands": [
+          4,
+          9,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 9 =",
+        "answer": 13
+      },
+      {
+        "task_id": "a917dcdf6ac476c0626b",
+        "family": "sum",
+        "operands": [
+          2,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 8 =",
+        "answer": 10
+      },
+      {
+        "task_id": "27315603fc597c2c26c5",
+        "family": "sum",
+        "operands": [
+          7,
+          7,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n7 + 7 =",
+        "answer": 14
+      },
+      {
+        "task_id": "6b3b4f6cc8efb0038b0c",
+        "family": "sum",
+        "operands": [
+          4,
+          7,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n4 + 7 =",
+        "answer": 11
+      },
+      {
+        "task_id": "a4ee1dbe6820dd0ecf60",
+        "family": "sum",
+        "operands": [
+          1,
+          8,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 8 =",
+        "answer": 9
+      },
+      {
+        "task_id": "110d932a2a929ad7330a",
+        "family": "sum",
+        "operands": [
+          7,
+          9,
+          1
+        ],
+        "split": "train",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n7 + 9 =",
+        "answer": 16
+      }
+    ],
+    "evaluation": [
+      {
+        "task_id": "4d91611fbf5879e7d40b",
+        "family": "sum",
+        "operands": [
+          3,
+          9,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n3 + 9 =",
+        "answer": 12
+      },
+      {
+        "task_id": "ebdbe94fb425693907ee",
+        "family": "sum",
+        "operands": [
+          3,
+          7,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n3 + 7 =",
+        "answer": 10
+      },
+      {
+        "task_id": "8956558b43a4a7d82fbb",
+        "family": "sum",
+        "operands": [
+          2,
+          7,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 7 =",
+        "answer": 9
+      },
+      {
+        "task_id": "606bbed0bbc6535fc9e7",
+        "family": "sum",
+        "operands": [
+          6,
+          6,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n6 + 6 =",
+        "answer": 12
+      },
+      {
+        "task_id": "a87eb8e57227f422fd0f",
+        "family": "sum",
+        "operands": [
+          6,
+          8,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n6 + 8 =",
+        "answer": 14
+      },
+      {
+        "task_id": "c3ef14d73e648c14a765",
+        "family": "sum",
+        "operands": [
+          9,
+          9,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n9 + 9 =",
+        "answer": 18
+      },
+      {
+        "task_id": "ed4f3e884fe7fcc4156f",
+        "family": "sum",
+        "operands": [
+          2,
+          9,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n2 + 9 =",
+        "answer": 11
+      },
+      {
+        "task_id": "4ea85b90aa57a7df0846",
+        "family": "sum",
+        "operands": [
+          1,
+          6,
+          1
+        ],
+        "split": "evaluation",
+        "prompt": "Complete each arithmetic sum.\n1 + 2 = 3\n3 + 3 = 6\n2 + 4 = 6\n1 + 6 =",
+        "answer": 7
+      }
+    ]
+  },
+  "evaluation_seed": 910271,
+  "evaluation_max_new_tokens": 40,
+  "stragglers": [],
+  "scenarios": {
+    "clean": {}
+  },
+  "policy_contract": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "vocabulary": "full tokenizer vocabulary, no digit mask",
+    "temperature": 1.0,
+    "eos": "included once in sampled token IDs/logprobs, omitted only in decoded evaluator text",
+    "stopping": "EOS or per-job max_new_tokens, no reward-dependent selection",
+    "attention": "eager",
+    "cache": false,
+    "dropout": 0.0,
+    "lora_rank": 4,
+    "lora_alpha": 4,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "dtype": "FP16 CUDA base + FP32 LoRA; FP32 CPU",
+    "objective": "-reward*sum(token_logprob)/samples_per_update",
+    "baseline": 0.0,
+    "version_lag_max": 0,
+    "optimizer_steps_per_batch": 1
+  },
+  "measurement": {
+    "arms": [
+      "sync",
+      "overlap"
+    ],
+    "arm_order_by_seed": {
+      "53": [
+        "sync",
+        "overlap"
+      ],
+      "67": [
+        "overlap",
+        "sync"
+      ],
+      "79": [
+        "sync",
+        "overlap"
+      ]
+    },
+    "canonical_gradient_order": "update then manifest ordinal, never completion arrival",
+    "primary_scenario": "clean",
+    "clock": "monotonic training wall includes sampler startup, accepted rollouts, backward, optimizer and checkpoint; full run adds model load and evaluation",
+    "max_accepted_training_tokens_per_arm_seed": 800,
+    "total_max_training_tokens_primary": 4800,
+    "evaluation_tasks": 8,
+    "evaluation_calls_per_task": 1,
+    "natural_variation_gate": "each seed has both at least two accepted sampled lengths and at least one sampled EOS",
+    "directional_gain_gate": "all three training TPS ratios above one with exact paired audit and natural variation gate",
+    "prompt_origin": "fresh disjoint unordered two-term pairs (1..9), shuffled by CPython random.Random(95871), excluding examples and earlier sum train/evaluation",
+    "scope": "no artificial delays or fault injection; uniform output cap exactly 40"
+  }
+}

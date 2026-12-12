@@ -1,21 +1,37 @@
 # Barrier Rollout Plane
 
-A three-seed run on two RTX 2080 Ti GPUs measured **19.9% higher accepted
-training-token throughput** with within-batch overlap: **2.277 → 2.730 tokens/s**.
-Every paired run produced identical rollout token/probability evidence, final
-weights and evaluation. A real pretrained-worker SIGKILL recovered without
-duplicate acceptance. [Findings, tradeoffs and limits](docs/findings.md) and
-[raw compact evidence](docs/measured-v1/results.json) make these claims auditable.
+A durable rollout pipeline overlaps LoRA gradient computation with the remaining
+rollouts from the same frozen policy. The learner takes one optimizer step after
+the full batch arrives. SQLite records staged samples and fences retries so
+a restarted worker can recover a completion without accepting it twice.
 
-A small, auditable rollout data plane connects durable inference jobs to real
-LoRA updates. It asks how much training can overlap a mixed short/long rollout
-batch while preserving a strict policy-version contract, and whether observable
-output budgets help a nonpreemptive serving queue.
+## Measured results
 
-This is a single-host systems experiment, not a training framework. The real
-pretrained backend is pinned SmolLM2-135M-Instruct with PEFT q/v LoRA. A separate
-tiny task-specific Transformer supplies fast CPU contract tests. Neither backend
-claims general reasoning improvements.
+| Workload | Hardware | Accepted training tokens/s | Full-run tokens/s |
+| --- | --- | ---: | ---: |
+| [Variable-length arithmetic, no injected delays](docs/natural-a6000/README.md) | 2 RTX A6000s | **+8.1%** median paired | **+6.5%** median paired |
+| [Arithmetic with injected stragglers](docs/sum-a6000/README.md) | 2 RTX A6000s | +15.8% median paired | +10.9% median paired |
+| [Constrained digit rollouts](docs/findings.md) | 2 RTX 2080 Ti GPUs | +19.9% pooled | +14.6% pooled |
+
+In the variable-length experiment, overlap improved training throughput in all
+three matched seeds (+6.2% to +8.4%). Each arm accepted 2,195 tokens across the
+three seeds. Completions ranged from 15 to 40 tokens, with 16 of 60 ending at
+sampled EOS and 44 reaching the common cap. Each pair matched trajectory and
+behavior-probability evidence, per-update weights, final optimizer state and
+evaluation outputs. Held-out exact accuracy stayed at 6/8 before and after
+training. These are descriptive measurements on SmolLM2-135M-Instruct for a
+small synthetic task. The studies vary in prompts and update structure as well
+as delay settings.
+
+In a separate A6000 recovery run, a pretrained worker received SIGKILL after
+durable staging and before acknowledgment. One replacement worker started. The
+learner accepted the original attempt once, and the recovered run matched the
+clean run's trajectories, final parameters, optimizer state and evaluation.
+[Fault and paired audit evidence](docs/sum-a6000/README.md#worker-recovery)
+
+## Run locally
+
+The CPU fixture runs without a GPU or model download.
 
 ```bash
 bash scripts/bootstrap.sh
@@ -41,14 +57,16 @@ flowchart LR
   P --> C
 ```
 
-Policy invariants:
+## Policy and recovery
 
 - Each generation has an immutable version and weight hash. Sampling and
-  differentiable scoring use the same eager, full-prefix forward path, temperature
-  1, normalized eight-digit support, no dropout, and no KV cache.
+  differentiable scoring use the same eager, full-prefix forward path,
+  temperature 1 and no dropout. Arithmetic runs sample the full vocabulary up
+  to EOS or the cap. The original digit experiment uses eight-digit support.
 - REINFORCE minimizes `-sum_i reward_i * sum_t logprob_it / batch_size`.
-  The terminal reward is the fraction of digits matching a deterministic copy
-  or modular-count task. Baseline is zero. No reward-dependent filtering occurs.
+  The zero-baseline objective uses terminal reward and includes every sample.
+  Arithmetic reward is the exact integer on the first nonempty line. The
+  original digit task rewards the fraction of matching digits.
 - All trajectories in an update use the current frozen version. Overlap starts
   backward on ready trajectories while the same-version worker finishes. The
   optimizer changes weights once, only after the complete batch. Maximum lag is
@@ -65,7 +83,11 @@ Policy invariants:
 See [objective and sources](docs/objective-review.md). A numerical equality gate
 checks actual behavior probabilities; matching weights alone is insufficient.
 
-Real GPU reproduction requires an authorized idle allocation, Linux, and the
+## Original GPU experiment
+
+The [A6000 reproduction instructions](docs/natural-a6000/README.md#rerun-on-two-gpus)
+cover the newer variable-length workload. For the original experiment, real GPU
+reproduction requires an authorized idle allocation, Linux, and the
 measured dependency lock. Use local disk for SQLite WAL, not a network home
 filesystem. Project locks coordinate only this project's runs. No service ports
 are opened; the inference worker is a local process.
