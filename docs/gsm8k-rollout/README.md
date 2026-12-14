@@ -22,6 +22,8 @@ The [synthetic sequence study](../decode-graph/README.md) separately measured re
 
 A separate [train-only format pilot](format-pilot/README.md) produced effective updates in one dynamic-eager run with a revised prompt, grader and fresh TRAIN rows.
 
+The [active-update comparison](active-graph/README.md) separately tested graph against same-cache static eager on three paired seeds. Both arms made two effective timed updates per seed. Graph delivered 3.98× median steady accepted-token throughput, with exact paired sample, gradient and update records.
+
 ## Reproduce and audit
 
 Run the following commands from the repository root with Python 3.10 or later. The offline audit uses only the standard library. It checks the manifest and evidence checksums, validates coverage and capture, independently grades the retained text, checks sampled-token counts and replay bounds, recomputes the pair ratios and validates saved-state receipts against the exported update digests.

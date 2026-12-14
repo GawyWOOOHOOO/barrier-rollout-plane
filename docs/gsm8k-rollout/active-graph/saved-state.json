@@ -1,0 +1,38 @@
+{
+  "149-graph": {
+    "adam_second_moment_nonzero": true,
+    "adapter_sha256": "7f1923ff43476e52af074a22371fee994344126147fe3236d3b7936366c74cca",
+    "optimizer_sha256": "92002d1321b6f855825fe9f985c264ba0aef68909ea4d3c50cd447998962293b",
+    "version": 3
+  },
+  "149-static": {
+    "adam_second_moment_nonzero": true,
+    "adapter_sha256": "7f1923ff43476e52af074a22371fee994344126147fe3236d3b7936366c74cca",
+    "optimizer_sha256": "92002d1321b6f855825fe9f985c264ba0aef68909ea4d3c50cd447998962293b",
+    "version": 3
+  },
+  "151-graph": {
+    "adam_second_moment_nonzero": true,
+    "adapter_sha256": "9ab388fdfca4e4dea718c8c9bf6e24a4a6fc3f38799421d543de8cffd3e1b592",
+    "optimizer_sha256": "f41c7a5f6c36dd18aa361d66deba4198cf882de6ebd7113270d286c85d6d3449",
+    "version": 3
+  },
+  "151-static": {
+    "adam_second_moment_nonzero": true,
+    "adapter_sha256": "9ab388fdfca4e4dea718c8c9bf6e24a4a6fc3f38799421d543de8cffd3e1b592",
+    "optimizer_sha256": "f41c7a5f6c36dd18aa361d66deba4198cf882de6ebd7113270d286c85d6d3449",
+    "version": 3
+  },
+  "157-graph": {
+    "adam_second_moment_nonzero": true,
+    "adapter_sha256": "7b27096d1879982268950a3cc213d6716ec9cf3cc9481729b64c0e79d658928c",
+    "optimizer_sha256": "b30f64b31cd179b58aba91833d92d9fc54c0345cac61611744199447ed850492",
+    "version": 3
+  },
+  "157-static": {
+    "adam_second_moment_nonzero": true,
+    "adapter_sha256": "7b27096d1879982268950a3cc213d6716ec9cf3cc9481729b64c0e79d658928c",
+    "optimizer_sha256": "b30f64b31cd179b58aba91833d92d9fc54c0345cac61611744199447ed850492",
+    "version": 3
+  }
+}
