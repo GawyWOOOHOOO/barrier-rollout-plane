@@ -1,0 +1,300 @@
+diff --git a/docs/rollout-pipeline/decode-graph.sha256 b/docs/rollout-pipeline/decode-graph.sha256
+index a7b0e7a..b873463 100644
+--- a/docs/rollout-pipeline/decode-graph.sha256
++++ b/docs/rollout-pipeline/decode-graph.sha256
+@@ -1,12 +1,2 @@
+-1b08f342bc3f89aec385ec91dd32655b958131bb59e038a1748ebad2bbdd3798  configs/decode-graph.json
+-351bfb21a183cf5235028c920495611a01903c0602947d1c1d71897f12bc74ea  docs/rollout-pipeline/decode-graph.md
+-493b5039972e0c3ea278095e9e7a6fd657758f621449cd8f57dc3c5a73cd7076  rollout_plane/long_policy.py
+-7a06c16c5e012f96801b0af34b1a14d34ab43a5babc0e49805a725d9ce6cd070  rollout_plane/decode_graph.py
+-85afda4db2794eb6191429c3fb70d776fdfd49c37cd7fecdde67b7be725b20b0  rollout_plane/long_window.py
+-8512d59988c6d869e639c4952f1a8dc6f225f54abda5f2121bc90f2142389c8e  rollout_plane/store.py
+-46cb02bacca6482a2da3c8d65dca95a4777290207ab92dc214db0f5e5e97e3aa  rollout_plane/ascending_tasks.py
+-6fff7924c50abcdb68ea154c9ebfeea4ab60135d84921785872952ead426c9fa  scripts/pipeline_launch.py
+-e4219c06b998c1e597f9ab3421b4358808674539880256e82b33c397411a35d4  scripts/run_pipeline.sh
+-4fabcc92af26569a1f4a5fddb90e7a18b5b4ce23fa22a0820a53b15792f26a43  scripts/decode_study.py
+-79a10a865745a0213cbab5f1d2b6dd449cbb05a46ca4068961001f7b2e248682  scripts/audit_decode.py
+-7e3581ff4522a39fe42abb3ec804402180b0cefb9437d086fff73607ea838e6c  tests/test_decode_graph.py
++785e241ff49dc595a8286b0494447be47660ac61240819590dc54d343f9f6c59  configs/decode-graph.json
++6207eb7f4aface79fe3f93df4636097ec2245144359dde6c167f15e09510c8b4  docs/rollout-pipeline/gsm8k-protocol.md
+diff --git a/docs/rollout-pipeline/gsm8k-LICENSE.txt b/docs/rollout-pipeline/gsm8k-LICENSE.txt
+new file mode 100644
+index 0000000..9e84fcb
+--- /dev/null
++++ b/docs/rollout-pipeline/gsm8k-LICENSE.txt
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2021 OpenAI
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+\ No newline at end of file
+diff --git a/docs/rollout-pipeline/gsm8k-protocol.md b/docs/rollout-pipeline/gsm8k-protocol.md
+new file mode 100644
+index 0000000..1ade4cd
+--- /dev/null
++++ b/docs/rollout-pipeline/gsm8k-protocol.md
+@@ -0,0 +1,7 @@
++# GSM8K CUDA Graph rollout pilot
++
++The official OpenAI GSM8K train and test JSONL files are hash-verified and pinned at revision 3101c7d5072418e28b9008a6636bde82a006892c. Rank each split by the SHA-256 of `gsm8k-rollout-v1:<split>:<zero-based row>:<exact question>`. Use the first 24 train rows for updates, the next eight for smoke, and the first eight test rows for evaluation. No correctness, length, topic, or reward filters. Prompts retain the human-authored question and add one common response-format instruction. Source MIT license included.
++
++Use the existing one-device Qwen3-0.6B decode study, with dynamic eager, static eager and static CUDA Graph at the same width eight, FP32, cache capacity 384 for static and graph, cap 192, seed-specific sampler and arm order, and pinned dependencies. One warmup update and two timed updates per case. Full wall includes loading, capture, warmup, all updates, durable journal, and final evaluation. Capture is included as incurred. Measure per-seed throughput ratios and full-case wall ratios, plus EOS/cap, reward and effective updates. Rerun whole cases only after clear operational failures with retained receipts.
++
++Report aligned token/log-prob differences and state digests. Static/graph is the capture-only comparison. If tokens diverge, report work performed and output differences explicitly. Per-case replay tolerance is inherited at 0.0005. Record numerical differences even inside tolerance. A small GSM8K replay probes a human-authored workload on one device. Reward or eval outcomes alone do not establish model learning, uncontaminated reasoning, scaling, or performance outside these shapes.
+diff --git a/rollout_plane/gsm8k_tasks.py b/rollout_plane/gsm8k_tasks.py
+new file mode 100644
+index 0000000..0027711
+--- /dev/null
++++ b/rollout_plane/gsm8k_tasks.py
+@@ -0,0 +1,17 @@
++"""Grade the final numeric answer in the frozen GSM8K prompt format."""
++from decimal import Decimal
++import re
++
++ANSWER = re.compile(r"(?:Final answer:\s*)?\$?([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*\.?", re.I)
++
++
++def evaluate(task, text):
++    # Raw Qwen decoding includes message terminators.
++    lines = text.replace("<|im_end|>", "").replace("<|endoftext|>", "").strip().splitlines()
++    match = ANSWER.fullmatch(lines[-1].strip()) if lines else None
++    prediction = match[1].replace(",", "") if match else None
++    return {
++        "reward": float(prediction is not None and Decimal(prediction) == Decimal(task["answer"])),
++        "prediction": prediction,
++        "valid_format": prediction is not None,
++    }
+diff --git a/rollout_plane/long_tasks.py b/rollout_plane/long_tasks.py
+index 6f97218..3a7e0b4 100644
+--- a/rollout_plane/long_tasks.py
++++ b/rollout_plane/long_tasks.py
+@@ -98,6 +98,9 @@ def validate_tasks(manifest: dict) -> None:
+
+ def evaluate(task: dict, text: str, mode: str = "exact") -> dict:
+     """Grade the last line, optionally with exact per-state credit."""
++    if mode == "gsm8k":
++        from . import gsm8k_tasks
++        return gsm8k_tasks.evaluate(task, text)
+     if mode == ascending_tasks.MODE:
+         return ascending_tasks.evaluate(task, text)
+     if mode == filter_tasks.MODE:
+diff --git a/scripts/audit_decode.py b/scripts/audit_decode.py
+index cd342d1..5373bc3 100644
+--- a/scripts/audit_decode.py
++++ b/scripts/audit_decode.py
+@@ -6,7 +6,7 @@ import math
+ from pathlib import Path
+ import sqlite3
+
+-from rollout_plane.ascending_tasks import evaluate
++from rollout_plane.gsm8k_tasks import evaluate
+
+
+ ARMS = ("dynamic", "static", "graph")
+@@ -117,12 +117,17 @@ def audit_case(path, manifest, arm, seed, rt):
+             require(ids == [sid for sid, in rows], "invalid SQLite completion/acceptance order")
+     check_samples(r["evaluation"],manifest["eval"],manifest)
+     timed = history[manifest["warmup"]:]
++    train_rows = [row for window in history for row in window["samples"]]
+     require(sum(w["accepted_tokens"] for w in timed) == r["steady_tokens"]
+             and sum(w["window_s"] for w in timed) <= r["steady_s"] <= r["full_s"], "invalid steady bounds")
+     return r, {"steady_tps":r["steady_tokens"]/r["steady_s"],"steady_s":r["steady_s"],
+                "generation_s":r["steady_generation_s"],"generation_tps":r["steady_tokens"]/r["steady_generation_s"],
+                "warmup_s":r["warmup_s"],"load_s":r["load_s"],"setup":r["setup"],"full_s":r["full_s"],
+                "eval_s":r["evaluation_s"],"effective_timed_updates":effective,
++               "training_correct":sum(row["reward"] for row in train_rows),
++               "eval_correct":sum(row["reward"] for row in r["evaluation"]),
++               "eval_eos":sum(row["stop_reason"] == "eos" for row in r["evaluation"]),
++               "max_replay_error":max(row["replay_max_abs_error"] for row in train_rows),
+                "eos":sum(row["stop_reason"]=="eos" for w in timed for row in w["samples"])}
+
+
+@@ -131,7 +136,10 @@ def compare_cases(left, right):
+                          [s for w in right["history"] for s in w["samples"]])
+     fields = ("policy_id","next_adapter_sha256","optimizer_sha256")
+     state = sum(all(a[k] == b[k] for k in fields) for a,b in zip(left["history"],right["history"],strict=True))
+-    return {**comparison, "state_updates_matching":state, "exact_evaluation":left["evaluation"]==right["evaluation"]}
++    return {**comparison, "state_updates_matching":state, "exact_evaluation":left["evaluation"]==right["evaluation"],
++            "evaluation":compare(left["evaluation"], right["evaluation"]),
++            "eval_rewards_equal":[row["reward"] for row in left["evaluation"]] ==
++                                 [row["reward"] for row in right["evaluation"]]}
+
+
+ def study(root, manifest, gate):
+diff --git a/scripts/audit_gsm8k_formats.py b/scripts/audit_gsm8k_formats.py
+new file mode 100644
+index 0000000..9d2a98b
+--- /dev/null
++++ b/scripts/audit_gsm8k_formats.py
+@@ -0,0 +1,63 @@
++"""Produce case- and task-level rates and a separately labelled post hoc format audit."""
++import argparse
++import csv
++from decimal import Decimal
++import json
++from pathlib import Path
++import re
++import sys
++
++NUMBER = r"([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)"
++ANGLE = re.compile(r"<\s*\$?" + NUMBER + r"\s*>\s*\.?")
++BOXED = re.compile(r"(?:\$\$\s*)?\\boxed\{\s*\$?" + NUMBER + r"\s*\}(?:\s*\$\$)?\s*\.?")
++
++
++def wrapped_final(text):
++    normalized = text.replace("<|im_end|>", "").replace("<|endoftext|>", "").rstrip()
++    # Inspect only an explicit final answer, allowing a line break before the value.
++    answers = re.split(r"^\s*Final answer:\s*", normalized, flags=re.IGNORECASE | re.MULTILINE)
++    if len(answers) <= 1:
++        return None, None
++    for label, pattern in (("angle", ANGLE), ("boxed", BOXED)):
++        match = pattern.fullmatch(answers[-1])
++        if match:
++            return label, match[1].replace(",", "")
++    return None, None
++
++
++def task_rows(root, manifest):
++    for seed in manifest["seeds"]:
++        for arm in manifest["arm_order"][str(seed)]:
++            result = json.loads((root / f"{seed}-{arm}" / "result.json").read_text())
++            groups = []
++            for window in result["history"]:
++                step = window["update"]
++                group = "warmup" if step < manifest["warmup"] else "steady"
++                groups.append((group, step, window["samples"], manifest["train"][8*step:8*(step+1)]))
++            groups.append(("eval", "", result["evaluation"], manifest["eval"]))
++            for group, step, samples, tasks in groups:
++                for sample, task in zip(samples, tasks, strict=True):
++                    assert sample["task_id"] == task["task_id"]
++                    wrap, value = wrapped_final(sample["text"])
++                    yield {
++                        "seed": seed, "arm": arm, "phase": group, "update": step,
++                        "task_id": task["task_id"], "tokens": len(sample["token_ids"]),
++                        "stop": sample["stop_reason"], "primary_parseable": sample["valid_format"],
++                        "primary_prediction": sample["prediction"], "primary_reward": sample["reward"],
++                        "official_answer": task["answer"], "posthoc_wrapper": wrap,
++                        "posthoc_prediction": value,
++                        "posthoc_wrapper_correct": bool(value is not None and Decimal(value) == Decimal(task["answer"])),
++                    }
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("root", type=Path)
++    parser.add_argument("manifest", type=Path)
++    args = parser.parse_args()
++    rows = iter(task_rows(args.root, json.loads(args.manifest.read_text())))
++    first = next(rows)
++    writer = csv.DictWriter(sys.stdout, fieldnames=list(first), lineterminator="\n")
++    writer.writeheader()
++    writer.writerow(first)
++    writer.writerows(rows)
+diff --git a/scripts/freeze_gsm8k.py b/scripts/freeze_gsm8k.py
+new file mode 100644
+index 0000000..d2731d5
+--- /dev/null
++++ b/scripts/freeze_gsm8k.py
+@@ -0,0 +1,57 @@
++"""Build the frozen GSM8K workload from verified upstream JSONL files."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import re
++
++REVISION = "3101c7d5072418e28b9008a6636bde82a006892c"
++SOURCES = {
++    "train": ("17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465", 7473),
++    "test": ("3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14", 1319),
++}
++PROMPT = "Solve the following math problem. Show your work briefly and finish with a line formatted as Final answer: <number>.\n\n"
++
++
++def freeze(source_dir, baseline):
++    selected = {}
++    for split, (expected_digest, count) in SOURCES.items():
++        data = (source_dir / f"{split}.jsonl").read_bytes()
++        if hashlib.sha256(data).hexdigest() != expected_digest:
++            raise ValueError(f"unexpected upstream {split} bytes")
++        rows = [json.loads(line) for line in data.splitlines()]
++        if len(rows) != count:
++            raise ValueError(f"unexpected {split} count")
++        ranked = []
++        for index, row in enumerate(rows):
++            question = row["question"]
++            rank = hashlib.sha256(f"gsm8k-rollout-v1:{split}:{index}:{question}".encode()).hexdigest()
++            ranked.append((rank, index, row))
++        selected[split] = []
++        for rank, index, row in sorted(ranked)[:32 if split == "train" else 8]:
++            answer = row["answer"].rsplit("####", 1)[1].strip().replace(",", "")
++            if not re.fullmatch(r"[+-]?\d+(?:\.\d+)?", answer):
++                raise ValueError(f"unexpected official answer on {split}:{index}")
++            selected[split].append({
++                "task_id": f"gsm8k-{split}-{index}", "rank_sha256": rank,
++                "prompt": PROMPT + row["question"], "answer": answer,
++            })
++    groups = {"train": selected["train"][:24], "smoke": selected["train"][24:], "eval": selected["test"]}
++    prompts = [task["prompt"] for group in groups.values() for task in group]
++    if len(set(prompts)) != len(prompts):
++        raise ValueError("duplicate selected questions")
++    return {
++        **baseline, **groups, "reward_mode": "gsm8k", "cache_capacity": 384,
++        "dataset": {
++            "repository": "https://github.com/openai/grade-school-math", "revision": REVISION,
++            "split_sha256": {split: sha for split, (sha, _) in SOURCES.items()},
++        },
++    }
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("source_dir", type=Path)
++    parser.add_argument("baseline", type=Path)
++    args = parser.parse_args()
++    print(json.dumps(freeze(args.source_dir, json.loads(args.baseline.read_text())), indent=2))
+diff --git a/tests/test_gsm8k_tasks.py b/tests/test_gsm8k_tasks.py
+new file mode 100644
+index 0000000..b4ffa36
+--- /dev/null
++++ b/tests/test_gsm8k_tasks.py
+@@ -0,0 +1,22 @@
++import json
++from pathlib import Path
++import unittest
++
++from rollout_plane.gsm8k_tasks import evaluate
++
++
++class GSM8KGrading(unittest.TestCase):
++    def test_every_frozen_label_can_be_graded(self):
++        root = Path(__file__).resolve().parents[1]
++        manifest = json.loads((root / "configs" / "decode-graph.json").read_text())
++        for group in ("train", "smoke", "eval"):
++            for task in manifest[group]:
++                with self.subTest(task=task["task_id"]):
++                    self.assertEqual(evaluate(task, f'Work.\nFinal answer: {task["answer"]}<|im_end|>')["reward"], 1.0)
++
++    def test_only_the_final_line_counts(self):
++        task = {"answer": "-1234.5"}
++        self.assertEqual(evaluate(task, "Final answer: -1,234.50.")["reward"], 1.0)
++        self.assertEqual(evaluate(task, "Final answer: -1,234.50.\nUnfinished")["reward"], 0.0)
++        self.assertEqual(evaluate(task, "Final answer: -12345")["reward"], 0.0)
++        self.assertFalse(evaluate(task, "")["valid_format"])

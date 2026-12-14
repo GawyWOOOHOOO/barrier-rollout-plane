@@ -1,0 +1,47 @@
+{
+  "131-dynamic": {
+    "adapter_sha256": "787e9277ddf0d79873673d6c9a9ee8ec32217d5ffc62c408156f7a58e953e89d",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "131-graph": {
+    "adapter_sha256": "787e9277ddf0d79873673d6c9a9ee8ec32217d5ffc62c408156f7a58e953e89d",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "131-static": {
+    "adapter_sha256": "787e9277ddf0d79873673d6c9a9ee8ec32217d5ffc62c408156f7a58e953e89d",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "137-dynamic": {
+    "adapter_sha256": "7891044e3cba12d09cd898e436a890563e3b5a5ee673122b22fd23c071fba6e1",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "137-graph": {
+    "adapter_sha256": "7891044e3cba12d09cd898e436a890563e3b5a5ee673122b22fd23c071fba6e1",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "137-static": {
+    "adapter_sha256": "7891044e3cba12d09cd898e436a890563e3b5a5ee673122b22fd23c071fba6e1",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "139-dynamic": {
+    "adapter_sha256": "a95590751510f6fdd0a665f3a892cb7a5afd932311ddaa3a2f8b8a0dd3bdcc35",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "139-graph": {
+    "adapter_sha256": "a95590751510f6fdd0a665f3a892cb7a5afd932311ddaa3a2f8b8a0dd3bdcc35",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  },
+  "139-static": {
+    "adapter_sha256": "a95590751510f6fdd0a665f3a892cb7a5afd932311ddaa3a2f8b8a0dd3bdcc35",
+    "optimizer_sha256": "85e99ab57d281239dd95fe6c42d1d656362c2126dd27494cad13c3c26e36f889",
+    "version": 3
+  }
+}

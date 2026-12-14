@@ -44,6 +44,13 @@ The workload is synthetic and runs rollout then learning on one device.
 Run `python3 docs/decode-graph/verify.py` to audit the frozen evidence offline.
 The study includes the exact source snapshot and GPU rerun commands.
 
+The [GSM8K rollout pilot](docs/gsm8k-rollout/README.md) extends that runtime
+comparison to human-authored math prompts. Across nine single-A6000 cases,
+CUDA Graph achieved 4.15× median steady accepted-token throughput versus dynamic
+eager and 4.55× versus same-cache static eager. The frozen answer-format check
+yielded zero rewards and zero effective updates. Run
+`python3 docs/gsm8k-rollout/verify.py` for the offline audit.
+
 ## Run locally
 
 The CPU fixture runs without a GPU or model download.
