@@ -1,0 +1,47 @@
+{
+  "decode-study-1797189458402594559/131-dynamic": {
+    "version": 3,
+    "adapter_sha256": "86a52fefadf2d2d137194126d21587780239cd92a8d90adfda279d5b6bef9d0d",
+    "optimizer_sha256": "596ecfd95374bdeb2a90e74dceb8197e4c07de4844910ee76b3017444a0ce00a"
+  },
+  "decode-study-1797189458402594559/131-graph": {
+    "version": 3,
+    "adapter_sha256": "86a52fefadf2d2d137194126d21587780239cd92a8d90adfda279d5b6bef9d0d",
+    "optimizer_sha256": "596ecfd95374bdeb2a90e74dceb8197e4c07de4844910ee76b3017444a0ce00a"
+  },
+  "decode-study-1797189458402594559/131-static": {
+    "version": 3,
+    "adapter_sha256": "86a52fefadf2d2d137194126d21587780239cd92a8d90adfda279d5b6bef9d0d",
+    "optimizer_sha256": "596ecfd95374bdeb2a90e74dceb8197e4c07de4844910ee76b3017444a0ce00a"
+  },
+  "decode-study-1797189458402594559/137-dynamic": {
+    "version": 3,
+    "adapter_sha256": "b8f940f7c84ded66edaf2f42f55068f5ca554270d4edd42a9ea5f26e52bbafda",
+    "optimizer_sha256": "5da1127bf4f1354410960518ab170e3500ebff51f46cb72f45fa5eabf2b74758"
+  },
+  "decode-study-1797189458402594559/137-graph": {
+    "version": 3,
+    "adapter_sha256": "b8f940f7c84ded66edaf2f42f55068f5ca554270d4edd42a9ea5f26e52bbafda",
+    "optimizer_sha256": "5da1127bf4f1354410960518ab170e3500ebff51f46cb72f45fa5eabf2b74758"
+  },
+  "decode-study-1797189458402594559/137-static": {
+    "version": 3,
+    "adapter_sha256": "b8f940f7c84ded66edaf2f42f55068f5ca554270d4edd42a9ea5f26e52bbafda",
+    "optimizer_sha256": "5da1127bf4f1354410960518ab170e3500ebff51f46cb72f45fa5eabf2b74758"
+  },
+  "decode-study-1797189458402594559/139-dynamic": {
+    "version": 3,
+    "adapter_sha256": "440e8a10d8199e527095ba1c788d9baa06c360e9acf517ab1cef84985d685e44",
+    "optimizer_sha256": "6edadea901316b94a61a358132f8ca0768b91671319e71f55c988db2f3a93f85"
+  },
+  "decode-study-1797189458402594559/139-graph": {
+    "version": 3,
+    "adapter_sha256": "440e8a10d8199e527095ba1c788d9baa06c360e9acf517ab1cef84985d685e44",
+    "optimizer_sha256": "6edadea901316b94a61a358132f8ca0768b91671319e71f55c988db2f3a93f85"
+  },
+  "decode-study-1797189458402594559/139-static": {
+    "version": 3,
+    "adapter_sha256": "440e8a10d8199e527095ba1c788d9baa06c360e9acf517ab1cef84985d685e44",
+    "optimizer_sha256": "6edadea901316b94a61a358132f8ca0768b91671319e71f55c988db2f3a93f85"
+  }
+}

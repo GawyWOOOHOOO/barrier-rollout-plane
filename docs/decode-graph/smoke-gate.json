@@ -1,0 +1,56 @@
+{
+  "admit": true,
+  "manifest_sha256": "25819ad8afffb9524dbdf2b4fa731afd998834068217cc3dcc3f63b4557f3533",
+  "runtime_fingerprint": {
+    "cpu_platform": {
+      "machine": "x86_64",
+      "processor": "x86_64",
+      "system": "Linux"
+    },
+    "cuda_devices": {
+      "cuda:0": {
+        "compute_capability": [
+          8,
+          6
+        ],
+        "driver": "560.35.03",
+        "logical_ordinal": 0,
+        "name": "NVIDIA RTX A6000",
+        "nvml_total_memory_mib": 49140.0,
+        "total_memory_bytes": 50928943104,
+        "uuid_sha256": "cc2f98aa836d2eff391b0de0e9a1bd69fa8a4366a6cfe5f21e962f9c979f6fc5"
+      }
+    },
+    "cudnn_version": 90100,
+    "packages": {
+      "numpy": "2.2.6",
+      "peft": "0.15.2",
+      "torch": "2.6.0",
+      "transformers": "4.51.3"
+    },
+    "python": "3.10.12",
+    "python_implementation": "CPython",
+    "torch_cuda_runtime": "12.4",
+    "torch_runtime": "2.6.0+cu124"
+  },
+  "graph_vs_dynamic": {
+    "sample_count": 8,
+    "token_stop_text_matches": 8,
+    "exact_logprob_vectors": 3,
+    "max_abs_logprob_on_matched": 4.708766937255859e-06
+  },
+  "graph_vs_static": {
+    "sample_count": 8,
+    "token_stop_text_matches": 8,
+    "exact_logprob_vectors": 8,
+    "max_abs_logprob_on_matched": 0.0
+  },
+  "setup": [
+    {
+      "batch_width": 8,
+      "cache_capacity": 384,
+      "capture_seconds": 0.2480751879629679,
+      "warmup_seconds": 0.2778879019897431
+    }
+  ]
+}

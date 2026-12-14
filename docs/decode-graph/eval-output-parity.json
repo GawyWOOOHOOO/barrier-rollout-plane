@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 131,
+    "evaluation_exact_answers": 8,
+    "evaluation_count": 8,
+    "evaluation_max_abs_logprob_drift": 4.291534423828125e-06
+  },
+  {
+    "seed": 137,
+    "evaluation_exact_answers": 8,
+    "evaluation_count": 8,
+    "evaluation_max_abs_logprob_drift": 1.0728836059570312e-05
+  },
+  {
+    "seed": 139,
+    "evaluation_exact_answers": 8,
+    "evaluation_count": 8,
+    "evaluation_max_abs_logprob_drift": 1.3820827007293701e-06
+  }
+]

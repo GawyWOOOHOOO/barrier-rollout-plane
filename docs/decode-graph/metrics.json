@@ -1,0 +1,218 @@
+{
+  "seeds": [
+    {
+      "seed": 131,
+      "stats": {
+        "dynamic": {
+          "steady_tps": 57.92349717815058,
+          "steady_s": 30.022358537011314,
+          "generation_s": 28.98314337793272,
+          "generation_tps": 60.000393239749336,
+          "warmup_s": 14.314863302977756,
+          "load_s": 6.742684461001772,
+          "setup": [],
+          "full_s": 65.24036432098364,
+          "eval_s": 13.514166729000863,
+          "effective_timed_updates": 2,
+          "eos": 15
+        },
+        "static": {
+          "steady_tps": 53.62067638375019,
+          "steady_s": 32.43151928100269,
+          "generation_s": 31.38940286001889,
+          "generation_tps": 55.40086276107495,
+          "warmup_s": 15.366243255033623,
+          "load_s": 6.441749501042068,
+          "setup": [],
+          "full_s": 69.67584724596236,
+          "eval_s": 14.85418678302085,
+          "effective_timed_updates": 2,
+          "eos": 15
+        },
+        "graph": {
+          "steady_tps": 242.21692357868352,
+          "steady_s": 7.179514851013664,
+          "generation_s": 6.125419380958192,
+          "generation_tps": 283.89892868494013,
+          "warmup_s": 4.201894497964531,
+          "load_s": 6.760425943997689,
+          "setup": [
+            {
+              "batch_width": 8,
+              "cache_capacity": 384,
+              "capture_seconds": 0.23787260003155097,
+              "warmup_seconds": 0.2862079699989408
+            }
+          ],
+          "full_s": 21.655622810008936,
+          "eval_s": 2.8794864490046166,
+          "effective_timed_updates": 2,
+          "eos": 15
+        }
+      },
+      "graph_vs_dynamic": {
+        "sample_count": 24,
+        "token_stop_text_matches": 24,
+        "exact_logprob_vectors": 2,
+        "max_abs_logprob_on_matched": 8.165836334228516e-06,
+        "state_updates_matching": 3,
+        "exact_evaluation": false
+      },
+      "graph_vs_static": {
+        "sample_count": 24,
+        "token_stop_text_matches": 24,
+        "exact_logprob_vectors": 24,
+        "max_abs_logprob_on_matched": 0.0,
+        "state_updates_matching": 3,
+        "exact_evaluation": true
+      },
+      "graph_dynamic_steady_ratio": 4.181669536176599,
+      "graph_static_steady_ratio": 4.5172299178995,
+      "graph_dynamic_full_inverse_wall_ratio": 3.012629324649598,
+      "passes": false
+    },
+    {
+      "seed": 137,
+      "stats": {
+        "dynamic": {
+          "steady_tps": 66.19052082389773,
+          "steady_s": 26.16688883001916,
+          "generation_s": 25.19819219299825,
+          "generation_tps": 68.7350896736658,
+          "warmup_s": 15.73419254500186,
+          "load_s": 6.699025809997693,
+          "setup": [],
+          "full_s": 63.003633707994595,
+          "eval_s": 13.917853883001953,
+          "effective_timed_updates": 2,
+          "eos": 16
+        },
+        "static": {
+          "steady_tps": 58.782136079316416,
+          "steady_s": 29.464733939967118,
+          "generation_s": 28.492924335005227,
+          "generation_tps": 60.78702135435556,
+          "warmup_s": 17.30922960699536,
+          "load_s": 6.7480713440454565,
+          "setup": [],
+          "full_s": 69.3431700009969,
+          "eval_s": 15.08910250297049,
+          "effective_timed_updates": 2,
+          "eos": 16
+        },
+        "graph": {
+          "steady_tps": 274.94541754218585,
+          "steady_s": 6.299432139960118,
+          "generation_s": 5.34189747198252,
+          "generation_tps": 324.22936027583637,
+          "warmup_s": 4.583361639000941,
+          "load_s": 6.635940117004793,
+          "setup": [
+            {
+              "batch_width": 8,
+              "cache_capacity": 384,
+              "capture_seconds": 0.23478809499647468,
+              "warmup_seconds": 0.28116727800806984
+            }
+          ],
+          "full_s": 21.04488548199879,
+          "eval_s": 2.8814936359995045,
+          "effective_timed_updates": 2,
+          "eos": 16
+        }
+      },
+      "graph_vs_dynamic": {
+        "sample_count": 24,
+        "token_stop_text_matches": 24,
+        "exact_logprob_vectors": 3,
+        "max_abs_logprob_on_matched": 2.2530555725097656e-05,
+        "state_updates_matching": 3,
+        "exact_evaluation": false
+      },
+      "graph_vs_static": {
+        "sample_count": 24,
+        "token_stop_text_matches": 24,
+        "exact_logprob_vectors": 24,
+        "max_abs_logprob_on_matched": 0.0,
+        "state_updates_matching": 3,
+        "exact_evaluation": true
+      },
+      "graph_dynamic_steady_ratio": 4.153848830917769,
+      "graph_static_steady_ratio": 4.677363496474407,
+      "graph_dynamic_full_inverse_wall_ratio": 2.9937741292004727,
+      "passes": false
+    },
+    {
+      "seed": 139,
+      "stats": {
+        "dynamic": {
+          "steady_tps": 66.17443238894337,
+          "steady_s": 25.296779127034824,
+          "generation_s": 24.349796632945072,
+          "generation_tps": 68.74800743654228,
+          "warmup_s": 17.50628730596509,
+          "load_s": 6.685135998006444,
+          "setup": [],
+          "full_s": 63.72551969398046,
+          "eval_s": 13.603296962974127,
+          "effective_timed_updates": 2,
+          "eos": 16
+        },
+        "static": {
+          "steady_tps": 61.02568762839554,
+          "steady_s": 27.431071489001624,
+          "generation_s": 26.472433538991027,
+          "generation_tps": 63.23559175375318,
+          "warmup_s": 18.556733153003734,
+          "load_s": 6.720989772991743,
+          "setup": [],
+          "full_s": 68.03926331800176,
+          "eval_s": 14.76674977003131,
+          "effective_timed_updates": 2,
+          "eos": 16
+        },
+        "graph": {
+          "steady_tps": 272.344585988839,
+          "steady_s": 6.146624849992804,
+          "generation_s": 5.189532937016338,
+          "generation_tps": 322.57238181485496,
+          "warmup_s": 4.945190103026107,
+          "load_s": 6.7475285599939525,
+          "setup": [
+            {
+              "batch_width": 8,
+              "cache_capacity": 384,
+              "capture_seconds": 0.26541175501188263,
+              "warmup_seconds": 0.28272127598756924
+            }
+          ],
+          "full_s": 21.37137468997389,
+          "eval_s": 2.8809059690102004,
+          "effective_timed_updates": 2,
+          "eos": 16
+        }
+      },
+      "graph_vs_dynamic": {
+        "sample_count": 24,
+        "token_stop_text_matches": 24,
+        "exact_logprob_vectors": 5,
+        "max_abs_logprob_on_matched": 2.2530555725097656e-05,
+        "state_updates_matching": 3,
+        "exact_evaluation": false
+      },
+      "graph_vs_static": {
+        "sample_count": 24,
+        "token_stop_text_matches": 24,
+        "exact_logprob_vectors": 24,
+        "max_abs_logprob_on_matched": 0.0,
+        "state_updates_matching": 3,
+        "exact_evaluation": true
+      },
+      "graph_dynamic_steady_ratio": 4.115556056274435,
+      "graph_static_steady_ratio": 4.462786026226041,
+      "graph_dynamic_full_inverse_wall_ratio": 2.981816594319339,
+      "passes": false
+    }
+  ],
+  "practical_win": false
+}

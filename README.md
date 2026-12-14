@@ -29,6 +29,21 @@ learner accepted the original attempt once, and the recovered run matched the
 clean run's trajectories, final parameters, optimizer state and evaluation.
 [Fault and paired audit evidence](docs/sum-a6000/README.md#worker-recovery)
 
+## CUDA Graph decode
+
+A separate [width-eight Qwen3-0.6B study](docs/decode-graph/README.md) measured
+**4.52× median steady training throughput** for CUDA Graph replay versus eager
+execution of the same static KV-cache forward. The paired graph/static runs
+matched all 72 training trajectories and likelihood vectors, nine adapter and
+optimizer update digests, and all evaluation records. On the same single A6000,
+the graph was **4.15×** faster in steady throughput and **2.99×** faster by
+full-case wall time versus dynamic eager. That dynamic comparison failed its
+strict evaluation-record gate because of floating-point likelihood drift.
+The workload is synthetic and runs rollout then learning on one device.
+
+Run `python3 docs/decode-graph/verify.py` to audit the frozen evidence offline.
+The study includes the exact source snapshot and GPU rerun commands.
+
 ## Run locally
 
 The CPU fixture runs without a GPU or model download.

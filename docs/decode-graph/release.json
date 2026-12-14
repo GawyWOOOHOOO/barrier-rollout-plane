@@ -1,0 +1,21 @@
+[
+  {
+    "run": "decode-smoke-1797189357166901471",
+    "watcher": 1861580,
+    "guard": 1861584,
+    "handles_exited": true,
+    "gpu": 6,
+    "memory_mib": 2,
+    "utilization_percent": 0
+  },
+  {
+    "run": "decode-study-1797189458402594559",
+    "watcher": 1862010,
+    "guard": 1862014,
+    "handles_exited": true,
+    "gpu": 6,
+    "memory_mib": 2,
+    "utilization_percent": 0,
+    "live_compute_contexts": 0
+  }
+]
