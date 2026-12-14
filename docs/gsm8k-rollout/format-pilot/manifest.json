@@ -1,0 +1,231 @@
+{
+  "schema": "decode-graph-v1",
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "temperature": 0.7,
+  "cap": 192,
+  "jobs_per_update": 8,
+  "learning_rate": 0.00015,
+  "gradient_clip": 1,
+  "replay_atol": 0.0005,
+  "width": 8,
+  "cache_capacity": 384,
+  "warmup": 1,
+  "timed": 2,
+  "reward_mode": "gsm8k-format-pilot-v1",
+  "seeds": [
+    131
+  ],
+  "arm_order": {
+    "131": [
+      "dynamic"
+    ]
+  },
+  "train": [
+    {
+      "task_id": "gsm8k-train-6996",
+      "rank_sha256": "00028e97a90e399655bb07d51c8bd2dc38c06a06a550bbcc1d6debdd5a1397b9",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nBob gets rent assistance because he's low-income. If he gets a raise of $0.50/hour and works 40 hours a week, how much more will he actually earn a week if his housing benefit is reduced by $60/month?",
+      "answer": "5"
+    },
+    {
+      "task_id": "gsm8k-train-3567",
+      "rank_sha256": "000d7df4751abcc75fb3a91aa06a65a1274c748e9bec5525063020336b945694",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nOn the night of the dance, 400 students show up to the party. 70% of the students who showed up were invited. If 40% of those invited to the party had their invitation revoked and were not allowed into the party, how many invited students attended the party?",
+      "answer": "168"
+    },
+    {
+      "task_id": "gsm8k-train-3175",
+      "rank_sha256": "00173dfe7855b494d8e643cb5ee876d471520e02921545c6690d7bc69e09a7c0",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nBill is laying power cable for a new neighborhood. There are going to be 18 east-west streets that are 2 miles long and 10 north-south streets that are four miles long. It takes 5 miles of cable to electrify 1 mile of street. If cable costs $2000/mile, what is the total cost of cable for the neighborhood?",
+      "answer": "760000"
+    },
+    {
+      "task_id": "gsm8k-train-970",
+      "rank_sha256": "002e2367dbb85643ab3f88c0fc15a5bffc743d2170602901cccae3b83e6958ed",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nJohann and two friends are to deliver 180 pieces of certified mail. His friends each deliver 41 pieces of mail. How many pieces of mail does Johann need to deliver?",
+      "answer": "98"
+    },
+    {
+      "task_id": "gsm8k-train-5485",
+      "rank_sha256": "0030c4687cfb0d4e7c314ff77c2c7462c983d7722447a8398b6886114c98bd3c",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nOn a construction site, the Laker cement factory provided 500 bags of cement sold to Mr. Zander at $10 per bag. Mr. Zander also received twenty lorries of construction sand, each carrying 10 tons of sand, sold at $40 per ton. How much money did Mr. Zander pay for these construction materials?",
+      "answer": "13000"
+    },
+    {
+      "task_id": "gsm8k-train-5935",
+      "rank_sha256": "004318128fc4ad3b00a79f187fb995932f13216b03dbb776c825337a4822acf4",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nKim drives 30 miles to her friend's house.  On the way back she has to take a detour that is 20% longer.  She spends 30 minutes at her friend's house.  She drives at a speed of 44 mph.  How long did she spend away from home?",
+      "answer": "2"
+    },
+    {
+      "task_id": "gsm8k-train-704",
+      "rank_sha256": "0044ac01df13cd8a18166476da2048c623e7387b485ef0e3f0bfdb9094873a57",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nSabrina gave 10 cookies to her brother. Her mother gave Sabrina half the number of cookies she gave her brother. Then Sabrina gave two-thirds of her cookies to her sister. If Sabrina had 20 cookies at the start, how many cookies are left with her?",
+      "answer": "5"
+    },
+    {
+      "task_id": "gsm8k-train-7004",
+      "rank_sha256": "004e3ea1342af84fdc06af09f73d3a0032e1a4ef915b9e7ab18ef3424d320b0f",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nJessy told eleven jokes this past Saturday, and Alan told seven jokes. If they doubled the number of jokes they told this past Saturday next Saturday, how many jokes would they have told in total together so far?",
+      "answer": "54"
+    },
+    {
+      "task_id": "gsm8k-train-5443",
+      "rank_sha256": "0052714e9a6f894f7be1ab56e5a95b9293b5e07c5fe735aa27d5f7b76eb9fa45",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nHarper collected 30% more pieces of Halloween candy than her sister Maggie, who only collected 50 pieces.  Neil collected 40% more candy than Harper.  How much candy did Neil get on Halloween?",
+      "answer": "91"
+    },
+    {
+      "task_id": "gsm8k-train-1130",
+      "rank_sha256": "005420b435861861257d362489f7cfa451ea9132497d5f62845e0cdcb5b6c528",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nMax works for a delivery company as a courier. During one working day, he can deliver a maximum of 35 packages. One week, Max delivered the maximum number of packages, only twice. On two other days, Max unloaded a total of 50 packages, and on one day he unloaded only one-seventh of the maximum possible daily performance. On the last two days, the sum of the packages transported was only fourth-fifth of the maximum daily performance. How many more packages could Max deliver during that week, if he would work at maximum performance?",
+      "answer": "92"
+    },
+    {
+      "task_id": "gsm8k-train-6144",
+      "rank_sha256": "0054c47c76a3170d4aed384e5c20d8782612e858f9bf6764b244644a7de1a529",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\n20 kids in preschool are ready for a nap.  1/2 of the kids fall asleep within the first 5 minutes.  Then half of the kids remaining fall asleep within another 5 minutes.  How many kids are still awake?",
+      "answer": "5"
+    },
+    {
+      "task_id": "gsm8k-train-6866",
+      "rank_sha256": "005dc3e6f225e2b1b48944963b10d0934c248b8e776026db01bc8a65e95d48d0",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nAt the duck park, there are 25 mallard ducks and ten less than twice as many geese as ducks.  Then, a small flock of 4 ducks arrived at the park and joined the birds already there.  If five less than 15 geese leave the park, how many more geese than ducks remain at the park?",
+      "answer": "1"
+    },
+    {
+      "task_id": "gsm8k-train-5354",
+      "rank_sha256": "00624fb630b16533fd5f9eac5a492aef7f4beed45e916cb861651837ab1433f1",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nIt was time for Kelly to harvest her carrots that she had planted in three different beds.  In the first bed she pulled out 55 carrots.  In the second bed she pulled out 101 carrots and in the third bed she pulled out 78 carrots.  She found that 6 carrots weighed one pound.  How many pounds of carrots did Kelly harvest?",
+      "answer": "39"
+    },
+    {
+      "task_id": "gsm8k-train-3743",
+      "rank_sha256": "006424cf3cdfa005977477f9de79bb1dd9265e239e2cc245fc8723101bdc7476",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nCalum runs a nightclub and decides to run a disco night to attract different customers. He is planning the event and is calculating how much he can spend on each item without spending more than he has budgeted. He only needs to buy 4 disco balls and 10 boxes of food. Each box of food costs $25. Calum\u2019s budget for the disco balls and food is $330. How much, in dollars, can Calum afford to spend on each disco ball?",
+      "answer": "20"
+    },
+    {
+      "task_id": "gsm8k-train-886",
+      "rank_sha256": "006949cc1c9803c20480a1b56c3787c11f69b5b2b268c1b4a38375feabb27d9e",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nJack went to a supermarket with $100 and bought 4 bottles of water. Then his mother called him and asked him to buy twice as many bottles as he already bought. Each bottle cost $2. Finally, he also bought half a pound of cheese and 1 pound of cheese costs $10. How much money does Jack have remaining?",
+      "answer": "71"
+    },
+    {
+      "task_id": "gsm8k-train-181",
+      "rank_sha256": "0069db4745d8ea5170ab2aee7ac16a040117e26f0b77d28730d1f6730441f95e",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nA certain tree was 100 meters tall at the end of 2017. It will grow 10% more than its previous height each year. How long has the tree grown from 2017 until the end of 2019?",
+      "answer": "21"
+    },
+    {
+      "task_id": "gsm8k-train-5471",
+      "rank_sha256": "008b3484b79f9e11cf727e219e383ca0a77da62664e8650593c90f6389b6b2c8",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nHani said she would do 3 more situps per minute than Diana would. Diana then did 40 situps at a rate of 4 situps per minute. Calculate the total number of situps they did together.",
+      "answer": "110"
+    },
+    {
+      "task_id": "gsm8k-train-1532",
+      "rank_sha256": "008cd6ecc728233192c38446b633e10282c1acdc61ff976300b11742c236ab31",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nA fixer uses 30% of the nails in a container to repair the kitchen. He also used 70% of the remaining nails in the container to repair the fence. If there were 400 nails in the container, how many nails are remaining?",
+      "answer": "84"
+    },
+    {
+      "task_id": "gsm8k-train-5415",
+      "rank_sha256": "00934e060bab97aa3dab0b31077e82aa0ade1ae9c6d71324435819038a7fd4f1",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nAdrian has the choice between two boxes of contacts.  One has 50 contacts for $25, and the other has 99 contacts for $33. He chooses the box that costs less per individual contact.  How many contacts will it take to equal $1 worth in whatever box he decides to buy?",
+      "answer": "3"
+    },
+    {
+      "task_id": "gsm8k-train-3868",
+      "rank_sha256": "009c8a777c4f1d4acb033048e3bf357160d948eb417d73fa790efb18d13928d9",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nA 220-liter barrel has a small leak. It lost 10% of its contents before anyone noticed. How many liters are left in the barrel?",
+      "answer": "198"
+    },
+    {
+      "task_id": "gsm8k-train-2759",
+      "rank_sha256": "009e9a4c1c9e25e3ec1e18e3d11c07b5f79ba80a72927bde6704f649edff36c6",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nTo get to work, Ryan bikes one day a week takes the bus three times a week and gets a ride from a friend once a week. It takes him thirty minutes to bike to work. The bus takes ten minutes longer since it stops at every bus stop for other passengers. His friend driving him is the fastest and cuts two-thirds off his biking time. How many minutes does he spend every week commuting to work?",
+      "answer": "160"
+    },
+    {
+      "task_id": "gsm8k-train-6742",
+      "rank_sha256": "00b11dfe34b90256cf49aebf532ea208cbadb675863e2b426ecfb5a40b8145d3",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nAn orphaned kitten was only 4 inches when he was found. In the next two weeks, he doubled in length, and by 4 months old, he had double in length again. What is its current length?",
+      "answer": "16"
+    },
+    {
+      "task_id": "gsm8k-train-748",
+      "rank_sha256": "00bef1284a0f0d528aa9f161ffa8a36253425a2f07abbd7599fbf9a3a290e8db",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nScarlet saved $80 to spend on jewelry. She bought a pair of earrings that cost $23. Then, she bought a necklace that cost $48. How much of her savings have left?",
+      "answer": "9"
+    },
+    {
+      "task_id": "gsm8k-train-6229",
+      "rank_sha256": "00c031d6e8d63f3eaabd9456ea2e6df0b20133f31dac981933462c03dc96402b",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nIt\u2019s Meghan\u2019s turn to pick up her team's coffee order.  She needs 2 drip coffees that are $2.25 each and one double shot espresso that\u2019s $3.50.  She needs 2 lattes that are $4.00 and needs to add vanilla syrup to one of those for an additional $0.50.  She also needs 2 cold brew coffees that are $2.50 each and 1 cappuccino for $3.50.  How much is the coffee order?",
+      "answer": "25"
+    }
+  ],
+  "smoke": [],
+  "eval": [
+    {
+      "task_id": "gsm8k-train-1100",
+      "rank_sha256": "00c34c3c86cb7fd88f834373898d46498df3f77d9ef2acc0e49d7d6dc5eae10d",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nMary had 89 stickers.  She used 3 large stickers on the front page of her journal and 7 stickers each to 6 other pages of her journal. How many stickers does Mary have remaining?",
+      "answer": "44"
+    },
+    {
+      "task_id": "gsm8k-train-4677",
+      "rank_sha256": "00cb03d221ad1fb3fd998f89b2aea401dcf1ba20fe63ccb6379c280af6c455be",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nFor a fundraiser, Nellie needs to sell 45 rolls of gift wrap. So far, she has sold 1 roll to her grandmother, 10 rolls to her uncle, and 6 rolls to a neighbor. How many more rolls of gift wrap does Nellie need to sell?",
+      "answer": "28"
+    },
+    {
+      "task_id": "gsm8k-train-6036",
+      "rank_sha256": "00d29001c268348ce08d02983eda758a233476e708a3e072e2bdc11f5b58df3c",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nIt is raining outside and Bill puts his empty fish tank in his yard to let it fill with rainwater. It starts raining at 1 pm. 2 inches of rainfall in the first hour. For the next four hours, it rains at a rate of 1 inch per hour. It then rains at three inches per hour for the rest of the day. If the fish tank is 18 inches tall, at what time will it be filled with rainwater.",
+      "answer": "10"
+    },
+    {
+      "task_id": "gsm8k-train-1172",
+      "rank_sha256": "00d3bafdb29d2af769f8747239e7f230657c68ef24b0dccb1fa5783935cc1c39",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nColbert is building a treehouse out of wooden planks. The treehouse needs 200 wooden planks. A quarter of these planks come from Colbert\u2019s storage, half of these planks come from Colbert\u2019s parents, 20 planks come from Colbert\u2019s friends and he buys the rest from the store. How many planks of wood does he need to buy from the store to finish his treehouse?",
+      "answer": "30"
+    },
+    {
+      "task_id": "gsm8k-train-3605",
+      "rank_sha256": "00dfd418d0696e350d7be1f195574492d59be39643d94f31447736779d4800b3",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nYou walk twice as fast as Mr. Harris, and Mr. Harris took 2 hours to walk to the store. If your destination is 3 times further away than the store Mr. Harris walked to, how many hours will it take you to get there?",
+      "answer": "3"
+    },
+    {
+      "task_id": "gsm8k-train-4336",
+      "rank_sha256": "00ffd8fe3e3ce92f3946f4fc2f05025c33e89894585b3adbcea894fd45dadcf8",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nRunning for 2 hours, Jonah burnt 30 calories every hour. How many more calories would he have lost if he would have run for five hours?",
+      "answer": "90"
+    },
+    {
+      "task_id": "gsm8k-train-4637",
+      "rank_sha256": "0107e02d4a2fd5887bf6832271d9fe47c564d468b5b627dc3433761e55d1df83",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nTravis goes through 2 boxes of cereal a week.  If each box costs $3.00 and he eats 2 boxes every week for an entire year, 52 weeks, how much does he spend on cereal?",
+      "answer": "312"
+    },
+    {
+      "task_id": "gsm8k-train-6929",
+      "rank_sha256": "0114a68037891ada6ce1388a9ab6f33a668e878e596d0903051324b7a3deb038",
+      "prompt": "Solve the math problem. Show your work briefly. On the last line write Final answer: followed by just the numeric answer on that same line. Do not add units, brackets, or LaTeX.\n\nMatt has 8 baseball cards worth $6 each. If he trades two of them to Jane in exchange for 3 $2 cards and 1 $9 card, how much profit does he make?",
+      "answer": "3"
+    }
+  ],
+  "eval_role": "train-only diagnostic",
+  "dataset": {
+    "repository": "https://github.com/openai/grade-school-math",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "split_sha256": {
+      "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    }
+  },
+  "excluded_manifest_sha256": "785e241ff49dc595a8286b0494447be47660ac61240819590dc54d343f9f6c59"
+}

@@ -1,0 +1,38 @@
+{
+  "train_updates": [
+    {
+      "step": 0,
+      "timed": false,
+      "correct": 2,
+      "parseable": 5,
+      "gradient_norm": 9.774552345275879,
+      "adapter_changed": true
+    },
+    {
+      "step": 1,
+      "timed": true,
+      "correct": 2,
+      "parseable": 3,
+      "gradient_norm": 8.418848037719727,
+      "adapter_changed": true
+    },
+    {
+      "step": 2,
+      "timed": true,
+      "correct": 1,
+      "parseable": 4,
+      "gradient_norm": 8.857377052307129,
+      "adapter_changed": true
+    }
+  ],
+  "timed_update_gate_met": true,
+  "checkpoint_adapter_sha256": "05cbafba159553c7bad9a49d1a1a68da43ad7d3f82aec1e4246dd44c43e86513",
+  "checkpoint_adam_sha256": "df045a8114fa77948adbcd08f3c5528e8d8de532f1c39acc84960ee31f96d76e",
+  "checkpoint_adam_second_moment_nonzero": true,
+  "accepted_samples": 24,
+  "train_diagnostic_only": {
+    "correct": 2,
+    "parseable": 5,
+    "total": 8
+  }
+}
