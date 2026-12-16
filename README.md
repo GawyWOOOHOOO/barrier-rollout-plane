@@ -51,6 +51,12 @@ eager and 4.55× versus same-cache static eager. The frozen answer-format check
 yielded zero rewards and zero effective updates. Run
 `python3 docs/gsm8k-rollout/verify.py` for the offline audit.
 
+The [GSM8K backend selector study](docs/gsm8k-selector/README.md) compared
+explicit and TorchInductor-managed CUDA Graph replay. Explicit finished
+2.48–2.58 s sooner across both orders at 32 updates. On a fresh 64-update
+workload, managed finished 11.64 s sooner in one managed-first pair. A frozen
+decode-budget rule predicted the faster observed backend in both workloads.
+
 ## Run locally
 
 The CPU fixture runs without a GPU or model download.
